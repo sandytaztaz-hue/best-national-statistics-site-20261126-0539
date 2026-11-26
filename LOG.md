@@ -1,0 +1,21 @@
+# LOG — best-national-statistics-site-20261126-0539
+
+## 2026-11-26 ~15:17 WIT — order received
+- Sand (direct order, WhatsApp): "Baru Kerjain https://make.fun/bounty/best-national-statistics-site-20261126-0539" — build + verify + DIRECT-SUBMIT best version.
+- Comp verified live by parent: FREE, $50 pot top-10 × $5, dl Nov 29 14:39 WIT, 1,134 submissions. Quota FLIPPED OPEN: can_submit TRUE, day cap 6 taken 0 left 6. Rounds: R1 Nov 27 08:39 WIT, R2 Nov 28 02:39, R3 Nov 28 20:39, R4/final Nov 29 14:39 WIT. Judged 0, board hidden.
+
+## 2026-11-26 ~15:20 WIT — formula study (coordinator)
+- Read sealed-entry + multi-round-revision skills. Fetched comp detail + full requirements (badge template captured; referral code sand72 from prior READMEs).
+- Field pattern: "X in Numbers" titles dominate (Indonesia in Numbers, NusaStat, Nusantara in Numbers, Vietnam, US, Sankhya India...). Indonesia most common country. Blind: no judged entries visible.
+- Kit downloaded: ~/workspace/makefun/best-national-statistics-site-20261126-0539-kit/kit.tar.gz (8,584,500 B, sha256 cb1c04f8...), kit level 51, build 0ef96592cae2. RULES.txt read: judge criteria 1–5 + gate (app_files, references, screenshots, dossier_matches, js_parses); main.ts copies app/+screenshots/ to /output + dossier.json via buildDossier; screenshots ≤256 KiB, long side ≤1280, short side ≥360.
+- Verified all figures by web search (BPS / World Bank / IMF / WHO / UNESCO): population 281.6M (BPS 2024), GDP Rp 22,133.9T / $1.396T, growth 5.03% (2024), inflation Dec yoy 1.57% (2024), unemployment Aug 2024 4.91%, poverty Sep 2024 8.57% (24.06M, lowest since 1960), HDI 75.02 (2024), life expectancy 74.15y, trade 2024 $264.7B/$233.7B/+$31.0B, provinces top-10 mid-2024, HDI/schooling series 2020–2025. All baked into BRIEF.md.
+- BRIEF.md written (prose only). Writer to be spawned next.
+
+## 2026-11-26 ~15:39 WIT — build complete (writer)
+- Built all files from BRIEF.md only: app/index.html (8 sections), app/styles.css, app/data.js (all figures), app/charts.js (hand-written canvas helpers), app/app.js (nav, year selector, search/sort, tabs, toggles, CSV), main.ts (Node 22 stdlib, MAKEFUN_OUTPUT_DIR / --output / /output), README.md (3 live make.fun badges, play code sand72), LICENSE (MIT + SPDX line), owner.json + .makefun/owner.json. vendor/makefun-frontend.ts copied byte-for-byte from the kit (sha256 4c8da1c8…, matches kit). Every file written with the write tool then genuinely edited afterwards.
+- Browser used: puppeteer-managed Chrome 157.0.8103.50 at ~/.cache/puppeteer/chrome/linux-157.0.8103.50/chrome-linux64/chrome (meta-chromium via the sandbox launcher refused headless screenshots; direct puppeteer Chrome works). Server: python3 http.server on 8123 (started with setsid — plain nohup died when the exec session ended).
+- Bugs found and fixed in testing: (1) line-chart x labels showed "undefined" — series carry `year`, not `label`; charts.js now falls back to year, and end-point value labels align inward; (2) phone horizontal overflow scrollWidth 457 — education/population tables forced grid cards wide; fixed with min-width:0 on grid children + table-wrap around bare tables; (3) first phone screenshot was 780x1688 (DSF 2) — retook at DSF 1, now 390x844.
+- CDP interaction test (Node 22, raw CDP over WebSocket): 35/35 checks pass — nav (8 links, click, active state), year selector 2022/2024 (KPIs + trade highlight + nearest-year fallback labels), province search ("java" → 5 rows, "zzz" → 0 + no-results), reset, sort name asc/desc + density desc, population tabs, economy toggle, labour tabs, both CSV downloads (real files, correct rows), zero console errors, zero external network requests (only 6 localhost requests).
+- Screenshots read back visually: legible, no overlap, no empty panel, controls visible. 1-overview.jpg 1280x800, 153,967 B; 2-economy.jpg 1280x800, 88,107 B; 3-provinces.jpg 1280x800, 103,514 B; 4-phone.jpg 390x844, 65,537 B. All ≤256 KiB.
+- main.ts sandbox-proof: run from / and /tmp into fresh dirs via --output and via MAKEFUN_OUTPUT_DIR — exit 0, byte-identical across runs. Dossier: 614,594 B; first load 5 files, 17,107 bytes gzip-9 (62,557 raw); no absolute URLs. app/ has zero absolute URLs and no fetch/XHR/WebSocket.
+- Repo + push next (coordinator submits; writer does not submit).

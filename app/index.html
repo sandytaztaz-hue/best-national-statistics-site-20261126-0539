@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia in Numbers — National Statistics Explorer</title>
+<meta name="description" content="Indonesia in Numbers — every figure Indonesia publishes, in one place. Population, economy, prices, labour, provinces, trade, education and health, with source and year on every figure.">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">KSN</div>
+      <div>
+        <h1>Indonesia in Numbers <span>— National Statistics Explorer</span></h1>
+        <p>Kantor Statistik Nusantara &middot; Nusantara Statistics Office &middot; Every figure Indonesia publishes, in one place.</p>
+      </div>
+    </div>
+    <div class="year-picker">
+      <label for="yearSelect">Reference year</label>
+      <select id="yearSelect" aria-label="Reference year">
+        <option value="2021">2021</option>
+        <option value="2022">2022</option>
+        <option value="2023">2023</option>
+        <option value="2024" selected>2024</option>
+      </select>
+      <span class="year-note">KPIs, charts and tables follow the year you pick. A series with no figure for that year shows the nearest published year, labelled.</span>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Sections">
+    <ul id="mainNav">
+      <li><a href="#overview" class="active">Overview</a></li>
+      <li><a href="#population">Population</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#prices">Prices &amp; Inflation</a></li>
+      <li><a href="#labour">Labour</a></li>
+      <li><a href="#provinces">Provinces</a></li>
+      <li><a href="#trade">Trade</a></li>
+      <li><a href="#education">Education &amp; Health</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 1. OVERVIEW ============ -->
+<section class="block" id="overview">
+  <div class="section-head">
+    <p class="kicker">Overview</p>
+    <h2>Indonesia at a glance</h2>
+    <p>The headline numbers for the year you picked. Every figure carries its source and year underneath it.</p>
+  </div>
+  <div class="kpi-grid" id="overviewKpis">
+    <div class="kpi">
+      <div class="label">Population</div>
+      <div class="value" id="kpiPopulation">281.6 <small>million</small></div>
+      <div class="delta">+0.8% a year</div>
+      <div class="source" id="kpiPopulationSrc">BPS official estimate, 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">GDP</div>
+      <div class="value" id="kpiGdp">Rp 22,133.9 <small>trillion</small></div>
+      <div class="delta">US$1.396 trillion</div>
+      <div class="source" id="kpiGdpSrc">BPS, 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">GDP growth</div>
+      <div class="value" id="kpiGrowth">5.03<small>%</small></div>
+      <div class="delta" id="kpiGrowthDelta">2025: 5.11%</div>
+      <div class="source">BPS, real GDP growth</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Inflation (Dec y-o-y)</div>
+      <div class="value" id="kpiInflation">1.57<small>%</small></div>
+      <div class="delta">Annual average 2024: 2.3%</div>
+      <div class="source">BPS, December year-on-year</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Unemployment</div>
+      <div class="value" id="kpiUnemp">4.91<small>%</small></div>
+      <div class="delta">7.47 million people</div>
+      <div class="source">BPS Sakernas, August 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Poverty rate</div>
+      <div class="value" id="kpiPoverty">8.57<small>%</small></div>
+      <div class="delta">24.06 million people — lowest since 1960</div>
+      <div class="source">BPS, September 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Human Development Index</div>
+      <div class="value" id="kpiHdi">75.02</div>
+      <div class="delta">2025: 75.90</div>
+      <div class="source">BPS, 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Exports</div>
+      <div class="value" id="kpiExports">US$264.7<small>bn</small></div>
+      <div class="delta">Trade surplus US$31.0bn</div>
+      <div class="source">BPS / World Bank, 2024</div>
+    </div>
+  </div>
+
+  <div class="at-glance" aria-label="At a glance">
+    <div><b>38</b> provinces</div>
+    <div>Density <b>148.6</b>/km&sup2; (2023)</div>
+    <div>Urban <b>58.8%</b> (2024)</div>
+    <div>Median age <b>29.8</b> (2023)</div>
+    <div>Fertility <b>2.1</b> (2023)</div>
+    <div>Gini <b>34.4</b> (2025)</div>
+    <div>Govt debt <b>38.74%</b> of GDP (2024)</div>
+    <div>FDI <b>US$24.2bn</b> (2024)</div>
+  </div>
+
+  <div class="two-col stack" style="margin-top:14px">
+    <div class="card">
+      <h3>Latest releases</h3>
+      <ul class="releases" id="releaseList"></ul>
+      <p class="source">Source: BPS — Statistics Indonesia, unless noted. Each release is a real dated publication.</p>
+    </div>
+    <div class="card">
+      <h3>Explore the sections</h3>
+      <ul class="index-list">
+        <li><a href="#population">Population<span>281.6 million people, age structure, urban share</span></a></li>
+        <li><a href="#economy">Economy<span>GDP, growth 2021–2025, GDP per capita</span></a></li>
+        <li><a href="#prices">Prices &amp; Inflation<span>December inflation 2021–2025</span></a></li>
+        <li><a href="#labour">Labour<span>Unemployment 4.91%, by group, underemployment</span></a></li>
+        <li><a href="#provinces">Provinces<span>Top 10 by population — search and sort</span></a></li>
+        <li><a href="#trade">Trade<span>Exports, imports and surplus 2021–2024</span></a></li>
+        <li><a href="#education">Education &amp; Health<span>HDI, life expectancy, schooling, hospitals</span></a></li>
+        <li><a href="#overview">Overview<span>Headline KPIs and latest releases</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. POPULATION ============ -->
+<section class="block" id="population">
+  <div class="section-head">
+    <p class="kicker">Section 2</p>
+    <h2>Population</h2>
+    <p>281.6 million people in 2024 — the world's fourth-largest population, growing about 0.8% a year.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Population 2024</div><div class="value">281.6 <small>million</small></div><div class="source">BPS official estimate: 281,603,800</div></div>
+    <div class="kpi"><div class="label">Density</div><div class="value">148.6 <small>/km&sup2;</small></div><div class="source">World Bank, 2023</div></div>
+    <div class="kpi"><div class="label">Urban share</div><div class="value">58.8<small>%</small></div><div class="source">World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">Median age</div><div class="value">29.8 <small>years</small></div><div class="source">World Bank, 2023</div></div>
+  </div>
+  <div class="two-col stack" style="margin-top:14px">
+    <div class="card">
+      <h3>Who lives here</h3>
+      <div class="tabs" role="tablist" aria-label="Population chart">
+        <button type="button" role="tab" id="popTabAge" aria-selected="true" data-poptab="age">Age structure</button>
+        <button type="button" role="tab" id="popTabUrban" aria-selected="false" data-poptab="urban">Urbanisation</button>
+      </div>
+      <canvas class="chart" id="popChart" height="240" aria-label="Population chart"></canvas>
+      <p class="chart-caption" id="popCaption">Age structure, 2024 — World Bank. Children 0–14: 24.6%, working age 15–64: 68.1%, 65 and over: 7.3%.</p>
+    </div>
+    <div class="card">
+      <h3>Largest provinces</h3>
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Province</th><th>Capital</th><th class="num">Population</th></tr></thead>
+        <tbody>
+          <tr><td>West Java</td><td>Bandung</td><td class="num">50.35m</td></tr>
+          <tr><td>East Java</td><td>Surabaya</td><td class="num">41.80m</td></tr>
+          <tr><td>Central Java</td><td>Semarang</td><td class="num">37.89m</td></tr>
+          <tr><td>North Sumatra</td><td>Medan</td><td class="num">15.59m</td></tr>
+          <tr><td>Banten</td><td>Serang</td><td class="num">12.20m</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source">BPS, mid-2024. Java holds about 55.8% of the population. Full searchable table in the Provinces section below.</p>
+      <div class="note" style="margin-top:12px"><b>Fertility 2.1</b> (2023, World Bank) — at replacement level, while the median age of 29.8 keeps the population young.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ECONOMY ============ -->
+<section class="block" id="economy">
+  <div class="section-head">
+    <p class="kicker">Section 3</p>
+    <h2>Economy</h2>
+    <p>GDP of Rp 22,133.9 trillion in 2024 — US$1.396 trillion, or US$4.66 trillion at purchasing-power parity.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">GDP 2024</div><div class="value">Rp 22,133.9 <small>tn</small></div><div class="source">BPS, 2024 — US$1.396 trillion</div></div>
+    <div class="kpi"><div class="label">GDP per capita</div><div class="value">US$4,958</div><div class="source">BPS / World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">GDP (PPP)</div><div class="value">US$4.66 <small>tn</small></div><div class="source">World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">FDI inflows</div><div class="value">US$24.2 <small>bn</small></div><div class="source">BPS, 2024</div></div>
+  </div>
+  <div class="card stack" style="margin-top:14px">
+    <h3>Growth and size</h3>
+    <div class="toggle">
+      <span class="toggle-label">Chart shows:</span>
+      <button type="button" id="econToggleGrowth" aria-pressed="true">Growth %</button>
+      <button type="button" id="econToggleLevel" aria-pressed="false">GDP level</button>
+    </div>
+    <canvas class="chart" id="econChart" height="260" aria-label="Economy chart"></canvas>
+    <p class="chart-caption" id="econCaption">Real GDP growth, 2021–2025 — BPS. Growth has held above 5% every year since 2022.</p>
+    <p class="source">Composition note: government debt 38.74% of GDP (IMF, 2024); current account −US$8.47bn (2024).</p>
+  </div>
+</section>
+
+<!-- ============ 4. PRICES & INFLATION ============ -->
+<section class="block" id="prices">
+  <div class="section-head">
+    <p class="kicker">Section 4</p>
+    <h2>Prices &amp; Inflation</h2>
+    <p>Consumer prices rose 1.57% in the year to December 2024 — down from the 5.51% peak of December 2022.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Inflation, Dec 2024</div><div class="value">1.57<small>%</small></div><div class="source">BPS, December year-on-year</div></div>
+    <div class="kpi"><div class="label">Annual average 2024</div><div class="value">2.3<small>%</small></div><div class="source">BPS, 2024</div></div>
+    <div class="kpi"><div class="label">Peak, Dec 2022</div><div class="value">5.51<small>%</small></div><div class="source">BPS, December year-on-year</div></div>
+    <div class="kpi"><div class="label">Inflation, Dec 2025</div><div class="value">2.92<small>%</small></div><div class="source">BPS, December year-on-year</div></div>
+  </div>
+  <div class="card stack" style="margin-top:14px">
+    <h3>December inflation, year-on-year</h3>
+    <canvas class="chart" id="inflChart" height="260" aria-label="Inflation chart"></canvas>
+    <p class="chart-caption">Inflation, December year-on-year, 2021–2025 — BPS. The 2022 spike followed administered fuel-price rises; inflation has stayed below 3% since 2023.</p>
+    <p class="source">CPI context: the consumer price index is compiled by BPS from prices in 90 cities; the annual average for 2024 was 2.3%.</p>
+  </div>
+</section>
+
+<!-- ============ 5. LABOUR ============ -->
+<section class="block" id="labour">
+  <div class="section-head">
+    <p class="kicker">Section 5</p>
+    <h2>Labour</h2>
+    <p>A labour force of 152.11 million in August 2024, with open unemployment at 4.91% — its lowest in years.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Labour force</div><div class="value">152.11 <small>million</small></div><div class="source">BPS Sakernas, August 2024</div></div>
+    <div class="kpi"><div class="label">Employed</div><div class="value">144.64 <small>million</small></div><div class="source">BPS Sakernas, August 2024</div></div>
+    <div class="kpi"><div class="label">Unemployed</div><div class="value">7.47 <small>million</small></div><div class="source">BPS Sakernas, August 2024</div></div>
+    <div class="kpi"><div class="label">Underemployment</div><div class="value">8.0<small>%</small></div><div class="delta down">was 6.68% in 2023</div><div class="source">BPS Sakernas, August 2024</div></div>
+  </div>
+  <div class="two-col stack" style="margin-top:14px">
+    <div class="card">
+      <h3>Unemployment</h3>
+      <div class="tabs" role="tablist" aria-label="Labour chart">
+        <button type="button" role="tab" id="labTabTrend" aria-selected="true" data-labtab="trend">Trend</button>
+        <button type="button" role="tab" id="labTabGroup" aria-selected="false" data-labtab="group">By group</button>
+      </div>
+      <canvas class="chart" id="labChart" height="260" aria-label="Labour chart"></canvas>
+      <p class="chart-caption" id="labCaption">Open unemployment rate, August, 2021–2024 — BPS Sakernas. Down from 6.49% in 2021 to 4.91% in 2024.</p>
+    </div>
+    <div class="spotlight">
+      <h3>Spotlight: West Java</h3>
+      <div class="big">6.75%</div>
+      <p>Open unemployment in West Java, August 2024 — the highest of any large province, with 1.77 million people unemployed out of a labour force of 26.19 million.</p>
+      <p class="source">Source: BPS Sakernas, August 2024.</p>
+      <h3 style="margin-top:16px">By group — August 2024</h3>
+      <p>Men <b>4.90%</b> &middot; Women <b>4.92%</b><br>Urban <b>5.79%</b> &middot; Rural <b>3.67%</b></p>
+      <p class="source">Source: BPS Sakernas, August 2024. Urban unemployment runs well above rural.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PROVINCES ============ -->
+<section class="block" id="provinces">
+  <div class="section-head">
+    <p class="kicker">Section 6</p>
+    <h2>Provinces</h2>
+    <p>The 10 largest of Indonesia's 38 provinces by population, mid-2024. Search, sort, or download the table.</p>
+  </div>
+  <div class="card">
+    <div class="table-tools">
+      <label for="provSearch" style="font-weight:700">Search</label>
+      <input type="search" id="provSearch" placeholder="Type a province, capital or region…" aria-label="Search provinces">
+      <button type="button" class="btn ghost" id="provReset">Reset</button>
+      <button type="button" class="btn" id="provCsv">Download CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="provTable">
+        <thead>
+          <tr>
+            <th><button type="button" data-sort="name">Province ↕</button></th>
+            <th><button type="button" data-sort="capital">Capital ↕</button></th>
+            <th><button type="button" data-sort="region">Region ↕</button></th>
+            <th class="num"><button type="button" data-sort="pop">Population (m) ↕</button></th>
+            <th class="num"><button type="button" data-sort="density">Density /km&sup2; ↕</button></th>
+          </tr>
+        </thead>
+        <tbody id="provBody"></tbody>
+      </table>
+      <p class="no-results" id="provNoResults">No province matches your search. Clear the search to see all 10 provinces.</p>
+    </div>
+    <p class="source">Source: BPS, population mid-2024. Density is shown only where BPS published it; a dash means no published figure. Jakarta is the densest province at 16,165 people per km&sup2; on just 661 km&sup2;.</p>
+    <canvas class="chart" id="provChart" height="330" aria-label="Province populations chart" style="margin-top:14px"></canvas>
+    <p class="chart-caption">Population of the 10 largest provinces, millions, mid-2024 — BPS. West Java alone holds 50.35 million people, more than East Java and Central Java's neighbours combined in the top three.</p>
+  </div>
+</section>
+
+<!-- ============ 7. TRADE ============ -->
+<section class="block" id="trade">
+  <div class="section-head">
+    <p class="kicker">Section 7</p>
+    <h2>Trade</h2>
+    <p>Indonesia has run a goods trade surplus every year since 2021 — US$31.0 billion in 2024.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Exports 2024</div><div class="value">US$264.7 <small>bn</small></div><div class="source">BPS / World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">Imports 2024</div><div class="value">US$233.7 <small>bn</small></div><div class="source">BPS / World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">Surplus 2024</div><div class="value">+US$31.0 <small>bn</small></div><div class="source">BPS / World Bank, 2024</div></div>
+    <div class="kpi"><div class="label">Best surplus</div><div class="value">+US$54.5 <small>bn</small></div><div class="source">2022 — BPS / World Bank</div></div>
+  </div>
+  <div class="card stack" style="margin-top:14px">
+    <h3>Exports vs imports, US$ billion</h3>
+    <canvas class="chart" id="tradeChart" height="280" aria-label="Trade chart"></canvas>
+    <p class="chart-caption">Goods exports (teal) and imports (amber), 2021–2024 — World Bank / BPS-consistent. Exports peaked at US$292.0bn in 2022.</p>
+    <div class="table-tools">
+      <button type="button" class="btn" id="tradeCsv">Download CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="tradeTable">
+        <thead><tr><th>Year</th><th class="num">Exports (US$bn)</th><th class="num">Imports (US$bn)</th><th class="num">Balance (US$bn)</th></tr></thead>
+        <tbody id="tradeBody"></tbody>
+      </table>
+    </div>
+    <p class="source">Source: World Bank / BPS-consistent goods trade, US$ billion. The row for the year you picked in the reference-year selector is highlighted.</p>
+  </div>
+</section>
+
+<!-- ============ 8. EDUCATION & HEALTH ============ -->
+<section class="block" id="education">
+  <div class="section-head">
+    <p class="kicker">Section 8</p>
+    <h2>Education &amp; Health</h2>
+    <p>Human development keeps climbing: HDI reached 75.02 in 2024 and 75.90 in 2025; life expectancy is 74.15 years.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">HDI 2024</div><div class="value">75.02</div><div class="source">BPS, 2024 — 2025: 75.90</div></div>
+    <div class="kpi"><div class="label">Life expectancy</div><div class="value">74.15 <small>years</small></div><div class="source">BPS, 2024</div></div>
+    <div class="kpi"><div class="label">Expected schooling</div><div class="value">13.21 <small>years</small></div><div class="source">BPS, 2024</div></div>
+    <div class="kpi"><div class="label">Mean schooling (25+)</div><div class="value">8.85 <small>years</small></div><div class="source">BPS, 2024</div></div>
+  </div>
+  <div class="two-col stack" style="margin-top:14px">
+    <div class="card">
+      <h3>Human Development Index</h3>
+      <canvas class="chart" id="hdiChart" height="260" aria-label="HDI chart"></canvas>
+      <p class="chart-caption">HDI, 2020–2025 — BPS. HDI rose from 72.81 in 2020 to 75.90 in 2025.</p>
+      <p class="source">Life expectancy at birth: 73.37 (2020), 73.46 (2021), 73.70 (2022), 73.93 (2023), 74.15 years (2024) — BPS.</p>
+    </div>
+    <div class="card">
+      <h3>Schooling and health services</h3>
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Indicator</th><th class="num">Value</th><th>Year / source</th></tr></thead>
+        <tbody>
+          <tr><td>Adult literacy</td><td class="num">96%</td><td>2020, World Bank</td></tr>
+          <tr><td>Primary completion</td><td class="num">98.9%</td><td>2025, BPS</td></tr>
+          <tr><td>Tertiary enrolment</td><td class="num">44.9%</td><td>2023, BPS</td></tr>
+          <tr><td>Education spending</td><td class="num">1.3% of GDP</td><td>2023, UNESCO</td></tr>
+          <tr><td>Physicians</td><td class="num">0.5 per 1,000</td><td>2023, WHO</td></tr>
+          <tr><td>Hospital beds</td><td class="num">1.4 per 1,000</td><td>2023, WHO</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source">Expected years of schooling: 12.98 (2020), 13.08 (2021), 13.10 (2022), 13.15 (2023), 13.21 (2024) — BPS. Mean years of schooling (age 25+): 8.48 (2020), 8.54 (2021), 8.69 (2022), 8.77 (2023), 8.85 (2024) — BPS.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul>
+      <li>BPS — Statistics Indonesia (population, GDP, inflation, labour, poverty, HDI, schooling, trade)</li>
+      <li>World Bank — World Development Indicators (density, urban share, age structure, PPP GDP, trade, literacy)</li>
+      <li>IMF (government debt, 2024)</li>
+      <li>UNESCO (education spending, 2023)</li>
+      <li>WHO (physicians and hospital beds, 2023)</li>
+    </ul>
+    <p>Figures as published; years shown with each figure. Where a series has no published figure for the selected reference year, the nearest published year is shown and labelled as such.</p>
+    <p>Kantor Statistik Nusantara is an invented statistics office created for this site. It is not affiliated with BPS or any government body.</p>
+    <p>Indonesia in Numbers — National Statistics Explorer. Built as an entry for make.fun's "Make the best national statistics site" bounty.</p>
+  </div>
+</footer>
+
+</body>
+</html>
