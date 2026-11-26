@@ -240,8 +240,8 @@ canvas.chart { width: 100%; display: block; }
   .brand h1 { font-size: 19px; }
   .brand-mark { width: 42px; height: 42px; flex-basis: 42px; font-size: 18px; }
   .kpi .value { font-size: 24px; }
-  .main-nav ul { flex-wrap: nowrap; overflow-x: auto; }
-  .main-nav a { white-space: nowrap; }
+  .main-nav ul { flex-wrap: wrap; overflow-x: visible; }
+  .main-nav a { white-space: nowrap; padding: 9px 10px; font-size: 13px; }
   .year-note { display: none; }
   .releases .r-value { flex-basis: 70px; font-size: 15px; }
   .table-tools input[type="search"] { min-width: 0; flex: 1 1 160px; }
