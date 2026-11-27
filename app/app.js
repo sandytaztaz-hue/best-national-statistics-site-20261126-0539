@@ -1,282 +1,182 @@
-// app.js — behaviour for the K-STATS site: nav, year selector, tabs, toggles,
-// region search/sort/reset, CSV downloads, and every canvas chart.
-// The site makes no network request of any kind.
+/* Korea in Numbers — page wiring: the reference-year selector, the
+   Population tabs, and every chart. The year selector drives the KPI
+   cards (nearest published year where a series has no value for the
+   picked year, labelled as such), the births card, the chart highlight
+   and the highlighted row of each by-year table. */
+'use strict';
 
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => Array.from(document.querySelectorAll(s));
-const fmtInt = (n) => n.toLocaleString('en-US');
-const YEARS = KDATA.years;
-let year = 2024;
+var currentYear = 2024;
 
-// ---------- Year selector: KPIs follow the chosen year ----------
-// A series with no data for a year shows its nearest year, labelled.
+/* Overview KPI values by year. A missing year falls back to the nearest
+   published year; the source line then says so. */
+var KPI_SERIES = {
+  population: { values: { 2024: '51.75M', 2025: '51.82M' }, source: 'Statistics Korea' },
+  gdp: { values: { 2024: '$1,881bn' }, source: 'IMF WEO Oct 2026' },
+  growth: { values: { 2024: '+2.2%' }, source: 'IMF WEO Oct 2026' },
+  inflation: { values: { 2024: '2.3%' }, source: 'IMF WEO Oct 2026' },
+  unemployment: { values: { 2024: '2.8%' }, source: 'IMF WEO Oct 2026' },
+  fertility: { values: { 2021: '0.81', 2022: '0.78', 2023: '0.72', 2024: '0.75', 2025: '0.80' }, source: 'Statistics Korea' },
+  life: { values: { 2024: '83.53 yrs' }, source: '5th highest in the world' },
+  exports: { values: { 2024: '$683.8bn' }, source: 'all-time record' },
+  births: { values: { 2023: '230,028', 2024: '238,343', 2025: '254,341' }, source: 'Statistics Korea' }
+};
 
-function setKpi(id, value, sub) {
-  $(id).textContent = value;
-  $(id + 'Sub').textContent = sub;
+function kpiYearLabel(key, year) {
+  var def = KPI_SERIES[key];
+  var near = nearestYear(def.values, year);
+  var base = near + ' · ' + def.source;
+  return near === year ? base : base + ' — nearest published year';
 }
 
-function applyYear() {
-  const y = year;
-  // Population: 2025 census exists; other years use the 2024 figure, labelled.
-  if (y === 2025) setKpi('#kpiPop', '51.82M', '2025 census · Statistics Korea');
-  else if (y === 2024) setKpi('#kpiPop', '51.75M', '2024 · Statistics Korea');
-  else setKpi('#kpiPop', '51.75M', '2024, nearest year · Statistics Korea');
-  setKpi('#kpiGdp', '$' + fmtInt(KDATA.gdpBn[y]) + 'bn', y + ' · IMF WEO Oct 2026');
-  setKpi('#kpiGrowth', '+' + KDATA.gdpGrowth[y].toFixed(1) + '%', y + ' · IMF WEO Oct 2026');
-  setKpi('#kpiInfl', KDATA.inflation[y].toFixed(1) + '%', y + ' · IMF WEO Oct 2026');
-  setKpi('#kpiUnemp', KDATA.unemployment[y].toFixed(1) + '%', y + ' · IMF WEO Oct 2026');
-  setKpi('#kpiTfr', KDATA.tfr[y].toFixed(2), y + ' · Statistics Korea');
-  setKpi('#kpiLife', '83.53 yrs', y === 2024 ? '2024 · 5th highest in the world' : '2024, nearest year · 5th highest in the world');
-  setKpi('#kpiExports', '$683.8bn', y === 2024 ? '2024 · all-time record' : '2024, nearest year · all-time record');
-  drawAllCharts();
-}
-
-$('#yearSelect').addEventListener('change', (e) => {
-  year = Number(e.target.value);
-  applyYear();
-});
-
-// ---------- Nav active state ----------
-
-const navLinks = $$('.main-nav a');
-const sections = $$('main .section');
-function updateNav() {
-  let current = 'overview';
-  sections.forEach((s) => {
-    if (s.getBoundingClientRect().top <= 90) current = s.id;
+function renderKpis(year) {
+  Object.keys(KPI_SERIES).forEach(function (key) {
+    var def = KPI_SERIES[key];
+    var near = nearestYear(def.values, year);
+    var valueEl = document.querySelector('[data-kpi="' + key + '"]');
+    var srcEl = document.querySelector('[data-kpi-src="' + key + '"]');
+    if (valueEl) valueEl.textContent = def.values[near];
+    if (srcEl) srcEl.textContent = kpiYearLabel(key, year);
   });
-  navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === current));
-}
-window.addEventListener('scroll', updateNav, { passive: true });
-
-// ---------- Charts ----------
-
-function drawTfrChart() {
-  const labels = Object.keys(KDATA.tfr);
-  const values = labels.map((y) => KDATA.tfr[y]);
-  drawLineChart($('#tfrChart'), labels, values, {
-    color: CHART.red,
-    highlightIndex: labels.indexOf(String(year)),
-    format: (v) => v.toFixed(2),
-  });
+  var birthYearEl = document.querySelector('[data-birth-year]');
+  if (birthYearEl) birthYearEl.textContent = String(nearestYear(KPI_SERIES.births.values, year));
 }
 
-function drawAgeChart() {
-  drawHBarChart($('#ageChart'),
-    ['Under 15', 'Ages 15–64', '65 and over'],
-    [10.2, 69.5, 20.3],
-    { color: CHART.red, format: (v) => v.toFixed(1) + '%' });
-}
+/* ---------- charts ---------- */
 
-let econMetric = 'growth';
-function drawEconChart() {
-  const labels = YEARS.map(String);
-  const hi = YEARS.indexOf(year);
-  if (econMetric === 'growth') {
-    $('#econChartTitle').textContent = 'Real GDP growth, 2021–2025';
-    $('#econNote').textContent = 'Real GDP growth, % per year · IMF World Economic Outlook, Oct 2026';
-    $('#econCaption').textContent = 'Growth peaked at 4.7% in 2021, then 2.9% in 2022, 1.5% in 2023, 2.2% in 2024 and 1.1% in 2025. Source: IMF World Economic Outlook, Oct 2026.';
-    drawLineChart($('#econChart'), labels, YEARS.map((y) => KDATA.gdpGrowth[y]), {
-      color: CHART.blue, highlightIndex: hi, format: (v) => v.toFixed(1) + '%',
-    });
-  } else {
-    $('#econChartTitle').textContent = 'GDP, current dollars, 2021–2025';
-    $('#econNote').textContent = 'GDP in current US dollars, $bn · IMF World Economic Outlook, Oct 2026';
-    $('#econCaption').textContent = 'GDP was $1,944bn in 2021, $1,803bn in 2022, $1,844bn in 2023, $1,881bn in 2024 and $1,882bn in 2025. Source: IMF World Economic Outlook, Oct 2026.';
-    drawBarChart($('#econChart'), labels, YEARS.map((y) => KDATA.gdpBn[y]), {
-      color: CHART.blue, highlightIndex: hi, format: (v) => '$' + fmtInt(v),
-    });
-  }
-}
-
-function drawPriceCharts() {
-  const labels = YEARS.map(String);
-  const hi = YEARS.indexOf(year);
-  drawLineChart($('#inflChart'), labels, YEARS.map((y) => KDATA.inflation[y]), {
-    color: CHART.amber, highlightIndex: hi, format: (v) => v.toFixed(1) + '%',
-  });
-  drawLineChart($('#unempChart'), labels, YEARS.map((y) => KDATA.unemployment[y]), {
-    color: CHART.blue, highlightIndex: hi, format: (v) => v.toFixed(1) + '%',
-  });
-}
-
-function drawRegionChart() {
-  const rows = KDATA.regions;
-  drawHBarChart($('#regionChart'),
-    rows.map((r) => r.name),
-    rows.map((r) => r.pop),
-    { color: CHART.blue, format: (v) => (v / 1000000).toFixed(2) + 'M' });
-}
-
-function drawChipChart() {
-  const labels = ['2023', '2024', '2025'];
-  drawBarChart($('#chipChart'), labels, labels.map((y) => KDATA.semiconductorExports[y]), {
-    color: CHART.blue, highlightIndex: 1, format: (v) => '$' + v.toFixed(1) + 'bn',
+function fertilityPoints() {
+  return Object.keys(KOREA_DATA.fertility).sort().map(function (y) {
+    return { label: y, value: KOREA_DATA.fertility[y] };
   });
 }
 
 function drawAllCharts() {
-  drawTfrChart();
-  drawEconChart();
-  drawPriceCharts();
-  drawRegionChart();
-  drawChipChart();
-  if (!$('#panelAgeing').classList.contains('hidden')) drawAgeChart();
-}
+  var fertility = fertilityPoints();
+  var hi = fertility.findIndex(function (p) { return Number(p.label) === currentYear; });
 
-// ---------- Population tabs ----------
-
-function setPopTab(which) {
-  const fertility = which === 'fertility';
-  $('#tabFertility').classList.toggle('active', fertility);
-  $('#tabAgeing').classList.toggle('active', !fertility);
-  $('#tabFertility').setAttribute('aria-selected', String(fertility));
-  $('#tabAgeing').setAttribute('aria-selected', String(!fertility));
-  $('#panelFertility').classList.toggle('hidden', !fertility);
-  $('#panelAgeing').classList.toggle('hidden', fertility);
-  if (!fertility) drawAgeChart(); else drawTfrChart();
-}
-$('#tabFertility').addEventListener('click', () => setPopTab('fertility'));
-$('#tabAgeing').addEventListener('click', () => setPopTab('ageing'));
-
-// ---------- Prices & Labour tabs ----------
-
-function setPriceTab(which) {
-  const infl = which === 'inflation';
-  $('#tabInflation').classList.toggle('active', infl);
-  $('#tabJobs').classList.toggle('active', !infl);
-  $('#tabInflation').setAttribute('aria-selected', String(infl));
-  $('#tabJobs').setAttribute('aria-selected', String(!infl));
-  $('#panelInflation').classList.toggle('hidden', !infl);
-  $('#panelJobs').classList.toggle('hidden', infl);
-  drawPriceCharts();
-}
-$('#tabInflation').addEventListener('click', () => setPriceTab('inflation'));
-$('#tabJobs').addEventListener('click', () => setPriceTab('jobs'));
-
-// ---------- Economy metric toggle ----------
-
-$$('[data-econ-metric]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    econMetric = btn.dataset.econMetric;
-    $$('[data-econ-metric]').forEach((b) => b.classList.toggle('active', b === btn));
-    drawEconChart();
-  });
-});
-
-// ---------- Regions table: render, search, sort, reset ----------
-
-let regionQuery = '';
-let regionSort = { key: null, dir: 1 };
-
-function visibleRegions() {
-  let rows = KDATA.regions.slice();
-  const q = regionQuery.trim().toLowerCase();
-  if (q) {
-    rows = rows.filter((r) =>
-      r.name.toLowerCase().includes(q) ||
-      r.capital.toLowerCase().includes(q) ||
-      r.region.toLowerCase().includes(q));
-  }
-  if (regionSort.key) {
-    const k = regionSort.key, d = regionSort.dir;
-    rows.sort((a, b) => {
-      const av = a[k], bv = b[k];
-      if (typeof av === 'number') return (av - bv) * d;
-      return String(av).localeCompare(String(bv)) * d;
+  var ov = document.getElementById('overviewChart');
+  if (ov) {
+    drawBarChart(ov, {
+      yMax: 750,
+      ticks: 2,
+      valueFmt: function (v) { return '$' + Math.round(v) + 'bn'; },
+      bars: [
+        { label: 'Total exports 2024', value: KOREA_DATA.totalExports2024, color: NAVY, note: 'all-time record' },
+        { label: 'Chips 2024', value: KOREA_DATA.chips2024, color: GOLD },
+        { label: 'Chips 2025', value: KOREA_DATA.chips2025, color: GOLD, note: '+22.3% YoY' }
+      ]
     });
   }
-  return rows;
-}
 
-function renderRegions() {
-  const rows = visibleRegions();
-  const body = $('#regionBody');
-  body.innerHTML = '';
-  rows.forEach((r) => {
-    const tr = document.createElement('tr');
-    [r.name, r.capital, r.region].forEach((text) => {
-      const td = document.createElement('td');
-      td.textContent = text;
-      tr.appendChild(td);
+  var fc = document.getElementById('fertilityChart');
+  if (fc) {
+    drawLineChart(fc, {
+      points: fertility,
+      yMin: 0, yMax: 2.2,
+      yTicks: [0, 0.5, 1.0, 1.5, 2.0],
+      refLine: { value: 2.1, label: 'Replacement level 2.1' },
+      highlightIndex: hi,
+      color: RED
     });
-    [[fmtInt(r.pop)], [fmtInt(r.area)], ['₩' + fmtInt(r.grdpPc)]].forEach(([text]) => {
-      const td = document.createElement('td');
-      td.className = 'num';
-      td.textContent = text;
-      tr.appendChild(td);
+  }
+
+  var bc = document.getElementById('birthsChart');
+  if (bc) {
+    drawBarChart(bc, {
+      yMax: 400000,
+      valueFmt: function (v) { return formatNumber(Math.round(v)); },
+      bars: [
+        { label: 'Births 2023', value: KOREA_DATA.births[2023], color: BLUE },
+        { label: 'Births 2024', value: KOREA_DATA.births[2024], color: BLUE },
+        { label: 'Deaths 2024', value: KOREA_DATA.deaths[2024], color: RED },
+        { label: 'Births 2025', value: KOREA_DATA.births[2025], color: BLUE }
+      ]
     });
-    body.appendChild(tr);
-  });
-  $('#regionCount').textContent = 'Showing ' + rows.length + ' of 16 divisions';
-  $('#regionEmpty').classList.toggle('hidden', rows.length > 0);
-  $$('#regionTable .sort-ind').forEach((el) => { el.textContent = ''; });
-  $$('#regionTable th').forEach((th) => th.removeAttribute('aria-sort'));
-  if (regionSort.key) {
-    const btn = document.querySelector('#regionTable [data-sort="' + regionSort.key + '"] .sort-ind');
-    if (btn) btn.textContent = regionSort.dir === 1 ? ' ▲' : ' ▼';
-    const th = document.querySelector('#regionTable [data-sort="' + regionSort.key + '"]').closest('th');
-    if (th) th.setAttribute('aria-sort', regionSort.dir === 1 ? 'ascending' : 'descending');
+  }
+
+  var rc = document.getElementById('regionsChart');
+  if (rc) {
+    drawHBarChart(rc, {
+      valueFmt: function (v) { return formatNumber(v); },
+      bars: KOREA_DATA.regions.map(function (r) { return { label: r.name, value: r.pop }; })
+    });
+  }
+
+  var tc = document.getElementById('tradeChart');
+  if (tc) {
+    drawBarChart(tc, {
+      yMax: 750,
+      valueFmt: function (v) { return '$' + Math.round(v) + 'bn'; },
+      bars: [
+        { label: 'Total exports 2024', value: KOREA_DATA.totalExports2024, color: NAVY, note: 'all-time record' },
+        { label: 'Chips 2024', value: KOREA_DATA.chips2024, color: GOLD },
+        { label: 'Chips 2025', value: KOREA_DATA.chips2025, color: GOLD, note: '+22.3% YoY' }
+      ]
+    });
+  }
+
+  var tech = document.getElementById('techChart');
+  if (tech) {
+    drawBarChart(tech, {
+      yMax: 200,
+      valueFmt: function (v) { return '$' + Math.round(v) + 'bn'; },
+      bars: [
+        { label: 'Chips 2024', value: KOREA_DATA.chips2024, color: GOLD, note: '20.8% of exports' },
+        { label: 'Chips 2025', value: KOREA_DATA.chips2025, color: GOLD, note: '+22.3% YoY' }
+      ]
+    });
   }
 }
 
-$('#regionSearch').addEventListener('input', (e) => {
-  regionQuery = e.target.value;
-  renderRegions();
-});
+/* ---------- year selector ---------- */
 
-$$('#regionTable [data-sort]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.sort;
-    if (regionSort.key === key) regionSort.dir *= -1;
-    else regionSort = { key, dir: key === 'name' || key === 'capital' || key === 'region' ? 1 : -1 };
-    renderRegions();
+function highlightYearRows(year) {
+  document.querySelectorAll('[data-year-row]').forEach(function (row) {
+    row.classList.toggle('year-picked', Number(row.getAttribute('data-year-row')) === year);
   });
-});
-
-$('#regionReset').addEventListener('click', () => {
-  regionQuery = '';
-  regionSort = { key: null, dir: 1 };
-  $('#regionSearch').value = '';
-  renderRegions();
-});
-
-// ---------- CSV downloads (Blob, no network) ----------
-
-function downloadCsv(filename, header, rows) {
-  const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
-  const text = [header.map(esc).join(',')]
-    .concat(rows.map((r) => r.map(esc).join(',')))
-    .join('\r\n');
-  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-$('#regionCsv').addEventListener('click', () => {
-  downloadCsv('korea-regions-2025-census.csv',
-    ['Division', 'Capital', 'Region', 'Population', 'Area km2', 'GRDP per capita KRW'],
-    visibleRegions().map((r) => [r.name, r.capital, r.region, r.pop, r.area, r.grdpPc]));
-});
+function setYear(year) {
+  currentYear = year;
+  document.querySelectorAll('.year-picker button').forEach(function (btn) {
+    var on = Number(btn.getAttribute('data-year')) === year;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderKpis(year);
+  highlightYearRows(year);
+  drawAllCharts();
+}
 
-$('#tradeCsv').addEventListener('click', () => {
-  downloadCsv('korea-trade-destinations-2024.csv',
-    ['Destination', 'Exports USD bn', 'Change'],
-    KDATA.destinations2024.map((d) => [d.name, d.value, d.change]));
-});
+/* ---------- tabs ---------- */
 
-// ---------- Boot ----------
+function initTabs() {
+  var tabs = document.querySelectorAll('.tabs button[data-tab]');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        var panel = document.getElementById('panel-' + b.getAttribute('data-tab'));
+        if (panel) panel.hidden = !on;
+      });
+      drawAllCharts();
+    });
+  });
+}
 
-renderRegions();
-applyYear();
-updateNav();
-let resizeTimer = null;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(drawAllCharts, 150);
-});
+/* ---------- boot ---------- */
+
+function initYearPicker() {
+  document.querySelectorAll('.year-picker button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setYear(Number(btn.getAttribute('data-year')));
+    });
+  });
+}
+
+initYearPicker();
+initTabs();
+initAllTables();
+setYear(2024);
+window.addEventListener('resize', drawAllCharts);
