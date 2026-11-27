@@ -4,15 +4,15 @@
 [![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
 [![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
 
-Korea in Numbers — National Statistics Explorer: a fast, offline, original statistics site for South Korea (K-STATS), with eight sections — Overview, Population, Economy, Prices &amp; Labour, Regions, Trade, Technology and Life &amp; Learning — real verified figures with source and year on every card, hand-drawn canvas charts, a 2021–2025 year selector, a searchable and sortable table of all 16 divisions, and CSV downloads. No network requests, no framework, plain static files.
+K-STATS — Korea Statistics Office: "Korea in Numbers", a national statistics explorer for South Korea that runs entirely offline from static files. Eight sections (Overview, Population, Economy, Prices & Labour, Regions, Trade, Technology, Life & Learning) with hand-drawn canvas charts, a 2021–2025 reference-year selector, a searchable and sortable table of all 16 divisions from the 2025 census, and CSV downloads — every figure sourced and dated, from the world's lowest fertility rate (0.72 in 2023, rising to 0.80 in 2025) to a record $683.8bn of exports built on $142bn of chips. Screenshots in screenshots/ are real headless-Chrome renders of this site; the first, 1-overview.jpg, is the cover.
 
 ## Run it
 
 ```sh
 node main.ts
+# serve the site locally from app/:
+python3 -m http.server 8080 --directory app
 ```
-
-Build output goes to `/output` (or `MAKEFUN_OUTPUT_DIR`); serve the site locally with `python3 -m http.server` inside `app/` and open `index.html`. All figures are verified against Statistics Korea, the IMF World Economic Outlook (Oct 2026), the OECD Economic Surveys: Korea 2026, the Ministry of Trade, Industry and Energy, UNDP and the World Bank — each figure carries its source and year on the page.
 
 ---
 

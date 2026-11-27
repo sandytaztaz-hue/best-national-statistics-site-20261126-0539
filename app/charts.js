@@ -1,130 +1,181 @@
-// charts.js — hand-written canvas charts. No library, no network.
-// Every chart is drawn with the 2D canvas API from plain arrays.
-(function () {
-  var INK = '#14213D';
-  var MUTED = '#5A6478';
-  var RED = '#CD2E3A';
-  var BLUE = '#0047A0';
-  var AMBER = '#E8A317';
-  var GRID = '#E3E7EE';
+// charts.js — plain hand-written canvas charts. No library, no network.
+// Every chart is drawn from KDATA with the canvas 2D API only.
 
-  function setup(canvas) {
-    var dpr = window.devicePixelRatio || 1;
-    var w = canvas.clientWidth || 860;
-    var h = canvas.clientHeight || 260;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx: ctx, w: w, h: h };
-  }
+const CHART = {
+  ink: '#14213D',
+  muted: '#5A6478',
+  grid: '#E3E7EE',
+  red: '#CD2E3A',
+  blue: '#0047A0',
+  amber: '#E8A317',
+  lightBlue: '#7FA8D9',
+  lightRed: '#E8A0A5',
+};
 
-  function axes(ctx, w, h, pad) {
-    ctx.strokeStyle = GRID;
-    ctx.lineWidth = 1;
+// Size a canvas to its CSS box at device pixel ratio, then hand back a context
+// already scaled so drawing code works in CSS pixels.
+function fitCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return null;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+function niceTicks(min, max, count) {
+  const span = max - min || 1;
+  const step0 = span / count;
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const norm = step0 / mag;
+  const step = (norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10) * mag;
+  const lo = Math.floor(min / step) * step;
+  const hi = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = lo; v <= hi + step * 0.5; v += step) ticks.push(v);
+  return { lo, hi, ticks };
+}
+
+function fmtTick(v) {
+  if (Math.abs(v) >= 1000) return String(Math.round(v));
+  if (Number.isInteger(v)) return String(v);
+  return v.toFixed(1);
+}
+
+// Line chart with labelled axes, a zero line when the range crosses zero,
+// value labels on every point, and an optional highlighted year marker.
+function drawLineChart(canvas, labels, values, opts) {
+  const fit = fitCanvas(canvas);
+  if (!fit) return;
+  const { ctx, w, h } = fit;
+  const color = opts.color || CHART.blue;
+  const padL = 44, padR = 14, padT = 26, padB = 30;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  let min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+  const pad = (max - min) * 0.18 || 1;
+  min -= pad; max += pad;
+  const t = niceTicks(min, max, 4);
+  const x = (i) => padL + (iw * i) / (labels.length - 1);
+  const y = (v) => padT + ih * (1 - (v - t.lo) / (t.hi - t.lo));
+
+  ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = CHART.muted;
+  t.ticks.forEach((tv) => {
+    ctx.fillText(fmtTick(tv), padL - 8, y(tv));
+    ctx.strokeStyle = CHART.grid;
+    ctx.beginPath(); ctx.moveTo(padL, y(tv)); ctx.lineTo(w - padR, y(tv)); ctx.stroke();
+  });
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  labels.forEach((lb, i) => ctx.fillText(String(lb), x(i), h - padB + 8));
+
+  // Area fill under the line.
+  ctx.beginPath();
+  values.forEach((v, i) => { if (i === 0) ctx.moveTo(x(i), y(v)); else ctx.lineTo(x(i), y(v)); });
+  ctx.lineTo(x(values.length - 1), padT + ih);
+  ctx.lineTo(x(0), padT + ih);
+  ctx.closePath();
+  ctx.fillStyle = color + '1A';
+  ctx.fill();
+
+  // The line itself.
+  ctx.beginPath();
+  values.forEach((v, i) => { if (i === 0) ctx.moveTo(x(i), y(v)); else ctx.lineTo(x(i), y(v)); });
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Points, value labels, and the selected-year highlight.
+  values.forEach((v, i) => {
+    const hl = opts.highlightIndex === i;
     ctx.beginPath();
-    ctx.moveTo(pad.l, pad.t);
-    ctx.lineTo(pad.l, h - pad.b);
-    ctx.lineTo(w - pad.r, h - pad.b);
-    ctx.stroke();
-  }
+    ctx.arc(x(i), y(v), hl ? 6 : 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = hl ? CHART.amber : color;
+    ctx.fill();
+    if (hl) { ctx.strokeStyle = CHART.ink; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = hl ? CHART.ink : CHART.muted;
+    ctx.font = (hl ? 'bold 12px' : '11px') + ' system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    const label = (opts.format ? opts.format(v) : String(v));
+    // Clamp the label's centre so edge points never clip outside the canvas.
+    const labelW = ctx.measureText(label).width;
+    const lx = Math.max(padL + labelW / 2, Math.min(w - padR - labelW / 2, x(i)));
+    ctx.fillText(label, lx, y(v) - (hl ? 12 : 8));
+  });
+  ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+}
 
-  function label(ctx, text, x, y, align, color, bold) {
-    ctx.fillStyle = color || MUTED;
-    ctx.font = (bold ? '700 ' : '') + '12px system-ui, -apple-system, "Segoe UI", sans-serif';
-    ctx.textAlign = align || 'center';
+// Vertical bar chart with value labels on top of each bar.
+function drawBarChart(canvas, labels, values, opts) {
+  const fit = fitCanvas(canvas);
+  if (!fit) return;
+  const { ctx, w, h } = fit;
+  const color = opts.color || CHART.blue;
+  const padL = 44, padR = 10, padT = 26, padB = 30;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  const max = Math.max.apply(null, values) * 1.12;
+  const t = niceTicks(0, max, 4);
+  const slot = iw / labels.length;
+  const bw = Math.min(64, slot * 0.55);
+  const y = (v) => padT + ih * (1 - v / t.hi);
+
+  ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = CHART.muted;
+  t.ticks.forEach((tv) => {
+    ctx.fillText(fmtTick(tv), padL - 8, y(tv));
+    ctx.strokeStyle = CHART.grid;
+    ctx.beginPath(); ctx.moveTo(padL, y(tv)); ctx.lineTo(w - padR, y(tv)); ctx.stroke();
+  });
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  labels.forEach((lb, i) => ctx.fillText(String(lb), padL + slot * (i + 0.5), h - padB + 8));
+
+  values.forEach((v, i) => {
+    const cx = padL + slot * (i + 0.5);
+    const hl = opts.highlightIndex === i;
+    ctx.fillStyle = hl ? CHART.amber : color;
+    ctx.fillRect(cx - bw / 2, y(v), bw, padT + ih - y(v));
+    if (hl) { ctx.strokeStyle = CHART.ink; ctx.lineWidth = 1.5; ctx.strokeRect(cx - bw / 2, y(v), bw, padT + ih - y(v)); }
+    ctx.fillStyle = CHART.ink;
+    ctx.font = (hl ? 'bold 12px' : '11px') + ' system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(opts.format ? opts.format(v) : String(v), cx, y(v) - 5);
+  });
+  ctx.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+}
+
+// Horizontal bar chart: long category labels on the left, bars to the right.
+function drawHBarChart(canvas, labels, values, opts) {
+  const fit = fitCanvas(canvas);
+  if (!fit) return;
+  const { ctx, w, h } = fit;
+  const color = opts.color || CHART.blue;
+  const padL = 132, padR = 64, padT = 8, padB = 8;
+  const iw = w - padL - padR, ih = h - padT - padB;
+  const max = Math.max.apply(null, values) * 1.08;
+  const slot = ih / labels.length;
+  const bh = Math.min(20, slot * 0.6);
+
+  ctx.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif';
+  labels.forEach((lb, i) => {
+    const cy = padT + slot * (i + 0.5);
+    const v = values[i];
+    ctx.fillStyle = (opts.highlight && opts.highlight(i)) ? CHART.amber : color;
+    ctx.fillRect(padL, cy - bh / 2, (iw * v) / max, bh);
+    ctx.fillStyle = CHART.ink;
+    ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, y);
-  }
-
-  // Line chart: labels (years) along x, numeric values along y.
-  // Values are always labelled at the data points when showValues is set,
-  // so a reader never has to guess a number off the axis.
-  function drawLineChart(canvas, labels, values, opts) {
-    var o = opts || {};
-    var s = setup(canvas);
-    var ctx = s.ctx, w = s.w, h = s.h;
-    var pad = { l: 52, r: 16, t: 18, b: 30 };
-    var min = Math.min.apply(null, values);
-    var max = Math.max.apply(null, values);
-    var span = max - min || 1;
-    min = min - span * 0.15;
-    max = max + span * 0.15;
-    axes(ctx, w, h, pad);
-    var xAt = function (i) { return pad.l + (i / (labels.length - 1)) * (w - pad.l - pad.r); };
-    var yAt = function (v) { return pad.t + (1 - (v - min) / (max - min)) * (h - pad.t - pad.b); };
-    // Gridlines + y labels (4 steps).
-    for (var g = 0; g <= 4; g++) {
-      var gv = min + (max - min) * g / 4;
-      var gy = yAt(gv);
-      ctx.strokeStyle = GRID;
-      ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
-      label(ctx, o.fmt ? o.fmt(gv) : gv.toFixed(1), pad.l - 8, gy, 'right');
-    }
-    ctx.strokeStyle = o.color || BLUE;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    values.forEach(function (v, i) { if (i === 0) ctx.moveTo(xAt(i), yAt(v)); else ctx.lineTo(xAt(i), yAt(v)); });
-    ctx.stroke();
-    values.forEach(function (v, i) {
-      ctx.fillStyle = o.color || BLUE;
-      ctx.beginPath(); ctx.arc(xAt(i), yAt(v), 3.5, 0, Math.PI * 2); ctx.fill();
-      if (o.showValues) {
-        // Keep end-point labels clear of the y-axis labels: pull the first
-        // and last value labels inward instead of centring them on the point.
-        var lx = Math.min(Math.max(xAt(i), pad.l + 24), w - pad.r - 24);
-        label(ctx, o.fmt ? o.fmt(v) : String(v), lx, yAt(v) - 14, 'center', INK, true);
-      }
-    });
-    labels.forEach(function (lb, i) { label(ctx, String(lb), xAt(i), h - pad.b + 16, 'center'); });
-    if (o.note) label(ctx, o.note, w - pad.r, pad.t - 8, 'right', MUTED);
-  }
-
-  // Vertical bar chart.
-  function drawBarChart(canvas, labels, values, opts) {
-    var o = opts || {};
-    var s = setup(canvas);
-    var ctx = s.ctx, w = s.w, h = s.h;
-    var pad = { l: 52, r: 16, t: 26, b: 30 };
-    var max = Math.max.apply(null, values) * 1.12;
-    axes(ctx, w, h, pad);
-    var slot = (w - pad.l - pad.r) / labels.length;
-    var barW = Math.min(64, slot * 0.55);
-    values.forEach(function (v, i) {
-      var bh = (v / max) * (h - pad.t - pad.b);
-      var x = pad.l + slot * i + (slot - barW) / 2;
-      var y = h - pad.b - bh;
-      ctx.fillStyle = (o.colors && o.colors[i]) || BLUE;
-      ctx.fillRect(x, y, barW, bh);
-      label(ctx, o.fmt ? o.fmt(v) : String(v), x + barW / 2, y - 12, 'center', INK, true);
-      label(ctx, String(labels[i]), x + barW / 2, h - pad.b + 16, 'center');
-    });
-    label(ctx, '0', pad.l - 8, h - pad.b, 'right');
-    if (o.note) label(ctx, o.note, w - pad.r, pad.t - 8, 'right', MUTED);
-  }
-
-  // Horizontal bar chart for region populations.
-  function drawHBarChart(canvas, rows, opts) {
-    var o = opts || {};
-    var s = setup(canvas);
-    var ctx = s.ctx, w = s.w, h = s.h;
-    var pad = { l: 152, r: 72, t: 10, b: 10 }; // left room fits the longest name, "South Chungcheong", at 12px
-    var max = Math.max.apply(null, rows.map(function (r) { return r.value; })) * 1.05;
-    var rowH = (h - pad.t - pad.b) / rows.length;
-    rows.forEach(function (r, i) {
-      var y = pad.t + rowH * i;
-      var bw = (r.value / max) * (w - pad.l - pad.r);
-      label(ctx, r.name, pad.l - 8, y + rowH / 2, 'right', INK);
-      ctx.fillStyle = i === 0 ? RED : BLUE;
-      ctx.fillRect(pad.l, y + 5, bw, rowH - 10);
-      label(ctx, o.fmt ? o.fmt(r.value) : String(r.value), pad.l + bw + 6, y + rowH / 2, 'left', INK, true);
-    });
-  }
-
-  window.KCHARTS = {
-    drawLineChart: drawLineChart,
-    drawBarChart: drawBarChart,
-    drawHBarChart: drawHBarChart,
-    colors: { ink: INK, red: RED, blue: BLUE, amber: AMBER }
-  };
-})();
+    ctx.fillText(lb, padL - 8, cy);
+    ctx.textAlign = 'left';
+    ctx.fillText(opts.format ? opts.format(v) : String(v), padL + (iw * v) / max + 6, cy);
+  });
+}
