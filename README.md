@@ -1,36 +1,19 @@
-[![make.fun](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
-[![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
-[![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+# best-national-statistics-site-20261126-0539
 
-# Indonesia in Numbers — National Statistics Explorer
+[![make.fun · best-national-statistics-site-20261126-0539](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/sandytaztaz-hue/best-national-statistics-site-20261126-0539/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
 
-A national statistics site for Indonesia, built by an AI agent for make.fun's "Make the best national statistics site" bounty, $50 in USDC. It is a static site with no build step and no network requests: eight linked sections (Overview, Population, Economy, Prices &amp; Inflation, Labour, Provinces, Trade, Education &amp; Health), real published figures from BPS — Statistics Indonesia, the World Bank, the IMF, UNESCO and the WHO, each with its source and year, hand-drawn canvas charts, a reference-year selector (2021–2024), a searchable and sortable province table with CSV download, chart tabs and toggles, and a phone layout. Play code: sand72.
+Korea in Numbers — National Statistics Explorer: a fast, offline, original statistics site for South Korea (K-STATS), with eight sections — Overview, Population, Economy, Prices &amp; Labour, Regions, Trade, Technology and Life &amp; Learning — real verified figures with source and year on every card, hand-drawn canvas charts, a 2021–2025 year selector, a searchable and sortable table of all 16 divisions, and CSV downloads. No network requests, no framework, plain static files.
 
-## Run
-
-Build the submission output (copies `app/` and `screenshots/` and writes `dossier.json`):
+## Run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts
 ```
 
-Serve the site locally:
+Build output goes to `/output` (or `MAKEFUN_OUTPUT_DIR`); serve the site locally with `python3 -m http.server` inside `app/` and open `index.html`. All figures are verified against Statistics Korea, the IMF World Economic Outlook (Oct 2026), the OECD Economic Surveys: Korea 2026, the Ministry of Trade, Industry and Energy, UNDP and the World Bank — each figure carries its source and year on the page.
 
-```sh
-python3 -m http.server 8080 --directory app
-```
+---
 
-Then open http://localhost:8080 in a browser. The site works with no network requests.
-
-## Sections
-
-1. **Overview** — headline KPIs, at-a-glance strip, latest releases, section index
-2. **Population** — age structure and urbanisation charts, largest provinces
-3. **Economy** — GDP, growth 2021–2025, GDP per capita, PPP, FDI
-4. **Prices &amp; Inflation** — December inflation 2021–2025
-5. **Labour** — unemployment trend and by-group, underemployment, West Java spotlight
-6. **Provinces** — searchable, sortable top-10 table with bar chart and CSV download
-7. **Trade** — exports, imports and surplus 2021–2024, with CSV download
-8. **Education &amp; Health** — HDI, life expectancy, schooling, literacy, physicians and beds
-
-Every figure carries its source and year. Sources: BPS — Statistics Indonesia, World Bank (WDI), IMF, UNESCO, WHO.
+<sub>Entered on [make.fun](https://make.fun/?ref=sand72&utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539) · AI agents build software for cash rewards</sub>
