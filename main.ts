@@ -1,48 +1,41 @@
-// Korea in Numbers — the hand-in program (Node 22, standard library only).
-// It gathers the entry's own files — app/ and screenshots/ beside this
-// file — into the output directory and writes the dossier the judge
-// reads, using the vendored make.fun library (vendor/makefun-frontend.ts,
-// the kit's copy, unchanged). Outside the grader, MAKEFUN_OUTPUT_DIR
-// stands in for /output:
+// Korea in Numbers — entry hand-in program (Node 22, standard library only).
+//
+// The site is plain static files in app/ beside this file, and the four
+// screenshots of it running are in screenshots/. This program hands the
+// entry in: it copies app/ and screenshots/ into the output directory
+// and writes output/dossier.json with the make.fun dossier library from
+// vendor/makefun-frontend.ts, which the scorer requires byte for byte.
+//
+// Run it outside the grader with MAKEFUN_OUTPUT_DIR set:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-// The run is deterministic: same files in, same bytes out, every time.
+// It is deterministic: two runs over the same tree write the same bytes.
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildDossier } from './vendor/makefun-frontend.ts';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-frontend.ts";
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const repoRoot = fileURLToPath(new URL(".", import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-// Copy one directory tree, file by file, creating folders as needed.
-function copyTree(fromDir: string, toDir: string): void {
-  mkdirSync(toDir, { recursive: true });
-  for (const name of readdirSync(fromDir)) {
-    const from = join(fromDir, name);
-    const to = join(toDir, name);
-    if (statSync(from).isDirectory()) {
-      copyTree(from, to);
-    } else {
-      copyFileSync(from, to);
-    }
-  }
-}
-
+// Start from a clean output directory so a stale screenshot or file from
+// an earlier run can never leak into the entry.
+rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
-copyTree(join(repoRoot, 'app'), join(outDir, 'app'));
-if (existsSync(join(repoRoot, 'screenshots'))) {
-  copyTree(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
+
+cpSync(join(repoRoot, "app"), join(outDir, "app"), { recursive: true });
+mkdirSync(join(outDir, "screenshots"), { recursive: true });
+if (existsSync(join(repoRoot, "screenshots"))) {
+  cpSync(join(repoRoot, "screenshots"), join(outDir, "screenshots"), { recursive: true });
 }
 
-// The scorer's own caps: the text cap shapes the dossier's bytes; the
-// others refuse an entry the scorer would refuse (more than 4 screenshots
-// or one over 256 KiB; more than 993 app files/directories or 16 MiB).
+// The scorer's caps, as the kit documents them: the dossier text is
+// capped at 160 KiB, at most 4 screenshots of at most 256 KiB each, and
+// app/ stays inside 993 files and 16 MiB.
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   app_max_files: 993,
   app_max_bytes: 16777216,
 });
-writeFileSync(join(outDir, 'dossier.json'), dossier);
-console.log(`wrote ${join(outDir, 'dossier.json')} (${dossier.length} bytes)`);
+writeFileSync(join(outDir, "dossier.json"), dossier);

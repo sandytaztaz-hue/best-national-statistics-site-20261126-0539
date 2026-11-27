@@ -4,467 +4,436 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korea in Numbers — K-STATS · Korea Statistics Office</title>
-<meta name="description" content="South Korea in numbers: population, economy, prices, regions, trade, technology, life and learning. Every figure sourced and dated.">
+<meta name="description" content="South Korea at a glance: population, economy, prices, regions, trade, technology and life — real figures from Statistics Korea, the Bank of Korea, the Ministry of Trade, Industry and Energy, the IMF, the OECD and the World Bank.">
 <link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="masthead">
+  <div class="wrap masthead-inner">
     <div class="brand">
-      <span class="brand-mark">K</span>
-      <span class="brand-name">K-STATS <em>Korea Statistics Office</em></span>
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <strong>K-STATS</strong>
+        <span>Korea Statistics Office</span>
+      </span>
     </div>
-    <p class="headline">51.8 million people, 0.72 children per woman, $142 billion of chips — a country shrinking and speeding up at the same time.</p>
+    <p class="masthead-note">The national statistics explorer · All figures sourced · Updated with the latest releases</p>
   </div>
+  <nav class="topnav" aria-label="Sections">
+    <div class="wrap nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#population">Population</a>
+      <a href="#economy">Economy</a>
+      <a href="#prices">Prices &amp; Labour</a>
+      <a href="#regions">Regions</a>
+      <a href="#trade">Trade</a>
+      <a href="#technology">Technology</a>
+      <a href="#life">Life &amp; Learning</a>
+    </div>
+  </nav>
 </header>
-<nav class="site-nav" aria-label="Sections">
-  <div class="wrap nav-inner">
-    <a href="#overview">Overview</a>
-    <a href="#population">Population</a>
-    <a href="#economy">Economy</a>
-    <a href="#prices">Prices &amp; Labour</a>
-    <a href="#regions">Regions</a>
-    <a href="#trade">Trade</a>
-    <a href="#technology">Technology</a>
-    <a href="#life">Life &amp; Learning</a>
-  </div>
-</nav>
 
 <main class="wrap">
+  <section class="hero" id="overview" aria-labelledby="overview-title">
+    <p class="eyebrow">South Korea · National statistics</p>
+    <h1 id="overview-title">Korea in Numbers</h1>
+    <p class="headline">51.8 million people, 0.72 children per woman, $142 billion of chips — a country shrinking and speeding up at the same time.</p>
 
-  <!-- ================= OVERVIEW ================= -->
-  <section id="overview" class="section">
-    <div class="section-head">
-      <div>
-        <h1>South Korea at a glance</h1>
-        <p class="section-sub">The whole country on one page. Pick a reference year — every KPI and chart follows it.</p>
-      </div>
-      <div class="year-picker" role="group" aria-label="Reference year">
-        <span class="year-label">Reference year</span>
-        <button type="button" data-year="2021">2021</button>
-        <button type="button" data-year="2022">2022</button>
-        <button type="button" data-year="2023">2023</button>
-        <button type="button" data-year="2024" class="active" aria-pressed="true">2024</button>
-        <button type="button" data-year="2025">2025</button>
-      </div>
+    <div class="yearbar">
+      <label for="yearSelect"><strong>Reference year</strong></label>
+      <select id="yearSelect" aria-label="Reference year">
+        <option value="2021">2021</option>
+        <option value="2022">2022</option>
+        <option value="2023">2023</option>
+        <option value="2024" selected>2024</option>
+        <option value="2025">2025</option>
+      </select>
+      <span class="year-note">KPIs, charts and tables follow the year you pick. Where a series has no figure for the picked year, the nearest published year is shown and labelled as such.</span>
     </div>
 
-    <div class="kpi-grid" id="overview-kpis">
-      <article class="kpi"><p class="kpi-label">Population</p><p class="kpi-value" data-kpi="population">51.75M</p><p class="kpi-src" data-kpi-src="population">2024 · Statistics Korea</p></article>
-      <article class="kpi"><p class="kpi-label">GDP</p><p class="kpi-value" data-kpi="gdp">$1,881bn</p><p class="kpi-src" data-kpi-src="gdp">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">GDP growth</p><p class="kpi-value" data-kpi="growth">+2.2%</p><p class="kpi-src" data-kpi-src="growth">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">Inflation</p><p class="kpi-value" data-kpi="inflation">2.3%</p><p class="kpi-src" data-kpi-src="inflation">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">Unemployment</p><p class="kpi-value" data-kpi="unemployment">2.8%</p><p class="kpi-src" data-kpi-src="unemployment">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi kpi-red"><p class="kpi-label">Fertility rate</p><p class="kpi-value" data-kpi="fertility">0.75</p><p class="kpi-src" data-kpi-src="fertility">2024 · Statistics Korea</p></article>
-      <article class="kpi"><p class="kpi-label">Life expectancy</p><p class="kpi-value" data-kpi="life">83.53 yrs</p><p class="kpi-src" data-kpi-src="life">2024 · 5th highest in the world</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Exports</p><p class="kpi-value" data-kpi="exports">$683.8bn</p><p class="kpi-src" data-kpi-src="exports">2024 · all-time record</p></article>
+    <h2>South Korea at a glance</h2>
+    <div class="kpis" id="kpis">
+      <article class="kpi kpi-blue">
+        <p class="kpi-label">Population</p>
+        <p class="kpi-value" data-kpi="population">51.75M</p>
+        <p class="kpi-src" data-kpi-src="population">2024 · Statistics Korea</p>
+      </article>
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">GDP</p>
+        <p class="kpi-value" data-kpi="gdp">$1,881bn</p>
+        <p class="kpi-src" data-kpi-src="gdp">2024 · IMF WEO Oct 2026</p>
+      </article>
+      <article class="kpi kpi-blue">
+        <p class="kpi-label">GDP growth</p>
+        <p class="kpi-value" data-kpi="growth">+2.2%</p>
+        <p class="kpi-src" data-kpi-src="growth">2024 · IMF WEO Oct 2026</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Inflation</p>
+        <p class="kpi-value" data-kpi="inflation">2.3%</p>
+        <p class="kpi-src" data-kpi-src="inflation">2024 · IMF WEO Oct 2026</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Unemployment</p>
+        <p class="kpi-value" data-kpi="unemployment">2.8%</p>
+        <p class="kpi-src" data-kpi-src="unemployment">2024 · IMF WEO Oct 2026</p>
+      </article>
+      <article class="kpi kpi-red">
+        <p class="kpi-label">Fertility rate</p>
+        <p class="kpi-value" data-kpi="fertility">0.75</p>
+        <p class="kpi-src" data-kpi-src="fertility">2024 · Statistics Korea</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Life expectancy</p>
+        <p class="kpi-value" data-kpi="life">83.53 yrs</p>
+        <p class="kpi-src" data-kpi-src="life">2024 · 5th highest in the world</p>
+      </article>
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">Exports</p>
+        <p class="kpi-value" data-kpi="exports">$683.8bn</p>
+        <p class="kpi-src" data-kpi-src="exports">2024 · all-time record</p>
+      </article>
     </div>
 
-    <div class="banner-row">
+    <div class="banners">
       <article class="banner banner-red">
-        <h2>0.72 → 0.80</h2>
+        <h3>0.72 → 0.80</h3>
         <p>Total fertility rate 0.72 in 2023, the world&rsquo;s lowest that year, rising to 0.80 in 2025 — the first rise in years. Births rose 26 straight months.</p>
-        <p class="banner-src">Source: Statistics Korea</p>
+        <p class="src">Source: Statistics Korea</p>
       </article>
       <article class="banner banner-blue">
-        <h2>51.8M → 36.2M</h2>
+        <h3>51.8M → 36.2M</h3>
         <p>Population is projected to fall to 36.22 million by 2072. At 2023 fertility it shrinks about 43% in 50 years.</p>
-        <p class="banner-src">Source: Statistics Korea, Dec 2023</p>
+        <p class="src">Source: Statistics Korea, Dec 2023</p>
       </article>
       <article class="banner banner-gold">
-        <h2>20.8% of exports</h2>
+        <h3>20.8% of exports</h3>
         <p>Semiconductors earned $141.9bn in 2024 — one dollar in five of everything Korea sells abroad — and $173.5bn in 2025.</p>
-        <p class="banner-src">Source: Ministry of Trade, Industry and Energy</p>
+        <p class="src">Source: Ministry of Trade, Industry and Energy</p>
       </article>
     </div>
 
-    <div class="split">
-      <article class="card chart-card">
-        <h2>What Korea sells: chips vs everything</h2>
-        <p class="card-sub">Exports, $ billion. Total exports 2024 were an all-time record. Source: Ministry of Trade, Industry and Energy.</p>
-        <canvas id="overviewChart" width="640" height="95" role="img" aria-label="Bar chart: total exports 2024 683.8 billion dollars, semiconductor exports 2024 141.9 billion, semiconductor exports 2025 173.5 billion"></canvas>
-      </article>
+    <article class="card chart-card">
+      <h3>Fertility is turning — total fertility rate, children per woman, 2013–2025</h3>
+      <p class="chart-sub">The line fell every year from 1.24 in 2015 to 0.72 in 2023, then rose to 0.75 in 2024 and 0.80 in 2025. The dashed line marks the 2.1 replacement level.</p>
+      <canvas id="chartOverviewFertility" width="1120" height="340" role="img" aria-label="Line chart of South Korea's total fertility rate from 2013 to 2025, falling from 1.19 to 0.72 in 2023 then rising to 0.80 in 2025"></canvas>
+      <p class="src">Source: Statistics Korea · Pick a reference year above and the matching point is highlighted.</p>
+    </article>
+
+    <div class="two-col">
       <article class="card">
-        <h2>Latest releases</h2>
+        <h3>Latest releases</h3>
         <ul class="releases">
-          <li><strong>Births Jan–Aug 2026: 193,783, +14.5% year on year</strong><span>Statistics Korea · 28 Oct 2026</span></li>
-          <li><strong>Total fertility rate 2025: 0.80, births 254,341</strong><span>Statistics Korea · 2025</span></li>
-          <li><strong>Exports 2024: $683.8bn, all-time record</strong><span>Ministry of Trade, Industry and Energy · 1 Jan 2025</span></li>
-          <li><strong>OECD Economic Surveys: Korea 2026</strong><span>OECD · July 2026</span></li>
-          <li><strong>2025 Census: 51,817,499 residents, 1 Nov 2025</strong><span>Statistics Korea · 1 Nov 2025</span></li>
+          <li><strong>Births Jan–Aug 2026: 193,783, +14.5% year on year</strong><br><span class="src">Statistics Korea · 28 Oct 2026</span></li>
+          <li><strong>Total fertility rate 2025: 0.80, births 254,341</strong><br><span class="src">Statistics Korea · 2025</span></li>
+          <li><strong>Exports 2024: $683.8bn, all-time record</strong><br><span class="src">Ministry of Trade, Industry and Energy · 1 Jan 2025</span></li>
+          <li><strong>OECD Economic Surveys: Korea 2026</strong><br><span class="src">OECD · July 2026</span></li>
+          <li><strong>2025 Census: 51,817,499 residents, 1 Nov 2025</strong><br><span class="src">Statistics Korea · 1 Nov 2025</span></li>
         </ul>
       </article>
+      <article class="card">
+        <h3>What&rsquo;s inside — section index</h3>
+        <ol class="index">
+          <li><a href="#overview"><strong>Overview</strong></a> — South Korea at a glance: the headline numbers, the three big stories and the latest releases.</li>
+          <li><a href="#population"><strong>Population</strong></a> — the shrinking nation: fertility, births and deaths, ageing and fertility by region.</li>
+          <li><a href="#economy"><strong>Economy</strong></a> — GDP, growth and R&amp;D: the size of the economy and what drives it.</li>
+          <li><a href="#prices"><strong>Prices &amp; Labour</strong></a> — inflation and jobs: what prices and unemployment did in 2024.</li>
+          <li><a href="#regions"><strong>Regions</strong></a> — all 16 divisions side by side: population, area and GRDP per capita, searchable and sortable.</li>
+          <li><a href="#trade"><strong>Trade</strong></a> — the chip machine: semiconductors, the record $683.8bn of exports and the top export items.</li>
+          <li><a href="#technology"><strong>Technology</strong></a> — R&amp;D and learning, chips and research: why Korea invents at world-leading intensity.</li>
+          <li><a href="#life"><strong>Life &amp; Learning</strong></a> — life expectancy 83.53 years, schooling and hospitals: how long Koreans live and learn.</li>
+        </ol>
+      </article>
     </div>
-
-    <article class="card index-card">
-      <h2>Inside this site — eight sections</h2>
-      <ol class="section-index">
-        <li><a href="#overview"><strong>Overview</strong> — the country at a glance: headline indicators, the three big stories, latest releases.</a></li>
-        <li><a href="#population"><strong>Population</strong> — the shrinking nation: the fertility line 2013–2025, births vs deaths, fertility by region, ageing.</a></li>
-        <li><a href="#economy"><strong>Economy</strong> — GDP, growth and R&amp;D: the headline indicators by year, 2021–2025.</a></li>
-        <li><a href="#prices"><strong>Prices &amp; Labour</strong> — inflation and unemployment, with the 2024 anchors of 2.3% and 2.8%.</a></li>
-        <li><a href="#regions"><strong>Regions</strong> — all 16 divisions side by side: 2025 census populations, area, GRDP per capita.</a></li>
-        <li><a href="#trade"><strong>Trade</strong> — the chip machine: semiconductor exports, the record $683.8bn total.</a></li>
-        <li><a href="#technology"><strong>Technology</strong> — R&amp;D and learning, chips and research.</a></li>
-        <li><a href="#life"><strong>Life &amp; Learning</strong> — life expectancy 83.53 years, schooling and health in numbers.</a></li>
-      </ol>
-    </article>
   </section>
 
-  <!-- ================= POPULATION ================= -->
-  <section id="population" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Population — The Shrinking Nation</h2>
-        <p class="section-sub">Fewer babies every year until 2023, then the first rise in years. Deaths now outnumber births by more than a hundred thousand a year.</p>
-      </div>
-    </div>
+  <section class="section" id="population" aria-labelledby="population-title">
+    <p class="eyebrow">Section 2 · Population</p>
+    <h2 id="population-title">The Shrinking Nation</h2>
+    <p class="lede">Fewer babies than deaths every year since 2020 — yet births have now risen for 26 straight months, and fertility is climbing off the world&rsquo;s lowest level.</p>
 
     <div class="tabs" role="tablist" aria-label="Population views">
-      <button type="button" role="tab" id="tab-fertility" aria-selected="true" data-tab="fertility" class="active">Fertility</button>
-      <button type="button" role="tab" id="tab-ageing" aria-selected="false" data-tab="ageing">Ageing</button>
+      <button type="button" role="tab" id="tab-fertility" aria-selected="true" aria-controls="panel-fertility" data-tab="fertility">Fertility</button>
+      <button type="button" role="tab" id="tab-ageing" aria-selected="false" aria-controls="panel-ageing" data-tab="ageing">Ageing</button>
     </div>
 
     <div id="panel-fertility" role="tabpanel" aria-labelledby="tab-fertility">
-      <div class="kpi-grid kpi-grid-4">
-        <article class="kpi"><p class="kpi-label">Births in <span data-birth-year>2024</span></p><p class="kpi-value" data-kpi="births">238,343</p><p class="kpi-src" data-kpi-src="births">2024 · Statistics Korea</p></article>
-        <article class="kpi"><p class="kpi-label">Deaths in 2024</p><p class="kpi-value">358,356</p><p class="kpi-src">2024 · Statistics Korea</p></article>
-        <article class="kpi kpi-red"><p class="kpi-label">Natural change in 2024</p><p class="kpi-value">−120,013</p><p class="kpi-src">Births minus deaths · Statistics Korea</p></article>
-        <article class="kpi"><p class="kpi-label">Births Jan–Aug 2026</p><p class="kpi-value">193,783</p><p class="kpi-src">+14.5% year on year · Statistics Korea · 28 Oct 2026 · most for the period since 2019</p></article>
-      </div>
-
       <article class="card chart-card">
         <h3>Total fertility rate, children per woman, 2013–2025</h3>
-        <p class="card-sub">Every point labelled. The dashed line is the replacement level of 2.1 children per woman.</p>
-        <canvas id="fertilityChart" width="1160" height="165" role="img" aria-label="Line chart of the total fertility rate from 1.19 in 2013 down to 0.72 in 2023, then up to 0.80 in 2025"></canvas>
-        <p class="fig-src">TFR fell every year from 1.24 in 2015 to 0.72 in 2023 — the world&rsquo;s lowest that year — then rose to 0.75 in 2024 and 0.80 in 2025. Source: Statistics Korea.</p>
+        <canvas id="chartFertility" width="1120" height="360" role="img" aria-label="Line chart of total fertility rate 2013 to 2025 with every yearly point labelled"></canvas>
+        <p class="caption">TFR fell every year from 1.24 in 2015 to 0.72 in 2023 — the world&rsquo;s lowest that year — then rose to 0.75 in 2024 and 0.80 in 2025. Source: Statistics Korea.</p>
       </article>
-
-      <div class="split">
-        <article class="card chart-card">
-          <h3>Births vs deaths</h3>
-          <p class="card-sub">Births 2023–2025; deaths shown for 2024, the latest published year. Source: Statistics Korea.</p>
-          <canvas id="birthsChart" width="560" height="95" role="img" aria-label="Bar chart: births 230,028 in 2023, 238,343 in 2024 and 254,341 in 2025; deaths 358,356 in 2024"></canvas>
+      <div class="kpis kpis-4">
+        <article class="kpi kpi-red">
+          <p class="kpi-label">Births in 2024</p>
+          <p class="kpi-value" data-kpi="births">238,343</p>
+          <p class="kpi-src" data-kpi-src="births">2023: 230,028 · 2025: 254,341 — Statistics Korea</p>
         </article>
-        <article class="card">
-          <h3>Fertility by region, 2023</h3>
-          <p>Seoul 0.55 — the lowest region. Busan 0.66. Jeonnam and Sejong 0.97 — the highest. Only 6% of babies are born out of wedlock.</p>
-          <p>The monthly fertility rate in August 2026 was 0.87, with births up for 26 consecutive months.</p>
-          <p class="fig-src">Source: Statistics Korea.</p>
-          <h3 class="mini-head">Why the rebound matters</h3>
-          <p>Two straight yearly rises — 0.72 in 2023, 0.75 in 2024, 0.80 in 2025 — after eight years of falls.</p>
-          <p class="fig-src">Source: Statistics Korea.</p>
+        <article class="kpi">
+          <p class="kpi-label">Deaths in 2024</p>
+          <p class="kpi-value">358,356</p>
+          <p class="kpi-src">2024 · Statistics Korea</p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Natural change in 2024</p>
+          <p class="kpi-value">−120,013</p>
+          <p class="kpi-src">Births minus deaths: 238,343 − 358,356 — Statistics Korea</p>
+        </article>
+        <article class="kpi kpi-blue">
+          <p class="kpi-label">Births Jan–Aug 2026</p>
+          <p class="kpi-value">193,783</p>
+          <p class="kpi-src">+14.5% year on year · Statistics Korea · 28 Oct 2026 · most for the period since 2019</p>
         </article>
       </div>
+      <article class="card chart-card">
+        <h3>Fertility by region, 2023 — children per woman</h3>
+        <canvas id="chartRegionFertility" width="1120" height="260" role="img" aria-label="Bar chart of fertility by region in 2023: Seoul 0.55, Busan 0.66, Jeonnam 0.97 and Sejong 0.97"></canvas>
+        <p class="caption">Seoul 0.55 — the lowest region. Busan 0.66. Jeonnam and Sejong 0.97 — the highest. Only 6% of babies are born out of wedlock. The monthly fertility rate in August 2026 was 0.87, with births up for 26 consecutive months. Source: Statistics Korea.</p>
+      </article>
     </div>
 
     <div id="panel-ageing" role="tabpanel" aria-labelledby="tab-ageing" hidden>
-      <div class="kpi-grid kpi-grid-4">
-        <article class="kpi"><p class="kpi-label">Population, 2024</p><p class="kpi-value">51.75M</p><p class="kpi-src">2024 · Statistics Korea</p></article>
-        <article class="kpi kpi-red"><p class="kpi-label">Projected population, 2072</p><p class="kpi-value">36.22M</p><p class="kpi-src">Projection · Statistics Korea, Dec 2023</p></article>
-        <article class="kpi"><p class="kpi-label">Census population, 1 Nov 2025</p><p class="kpi-value">51,817,499</p><p class="kpi-src">2025 Census · Statistics Korea · 1 Nov 2025</p></article>
-        <article class="kpi"><p class="kpi-label">Life expectancy, 2024</p><p class="kpi-value">83.53 yrs</p><p class="kpi-src">2024 · 5th highest in the world</p></article>
-      </div>
+      <article class="card chart-card">
+        <h3>Births vs deaths, 2024</h3>
+        <canvas id="chartBirthsDeaths" width="1120" height="300" role="img" aria-label="Bar chart comparing births 238,343 and deaths 358,356 in 2024"></canvas>
+        <p class="caption">In 2024, 238,343 babies were born and 358,356 people died — a natural decrease of 120,013. Source: Statistics Korea.</p>
+      </article>
       <article class="card">
-        <h3>An older, smaller Korea</h3>
-        <p>At 2023 fertility the population shrinks about 43% in 50 years, falling to 36.22 million by 2072. The 2025 Census counted 51,817,499 residents on 1 November 2025 — the count against which every regional figure on this site is measured.</p>
-        <p>Deaths already outnumber births by a wide margin: 358,356 deaths against 238,343 births in 2024, a natural decrease of 120,013 people in a single year. The counterweight is the fertility rebound — 0.80 children per woman in 2025, with births up for 26 consecutive months to August 2026 — and a life expectancy of 83.53 years, the 5th highest in the world.</p>
-        <p class="fig-src">Sources: Statistics Korea (population projection Dec 2023; 2025 Census 1 Nov 2025; births and deaths 2024); life expectancy 2024.</p>
+        <h3>An older Korea</h3>
+        <p>With fertility at 0.72 in 2023 and 0.80 in 2025, and deaths outnumbering births by 120,013 in 2024, the population is ageing fast. Life expectancy reached 83.53 years in 2024 — the 5th highest in the world — so Koreans live longer even as fewer are born. Statistics Korea projects the population will fall to 36.22 million by 2072, and at 2023 fertility it shrinks about 43% in 50 years.</p>
+        <p class="src">Sources: Statistics Korea (Dec 2023 projection; 2024 life expectancy and vital statistics)</p>
       </article>
     </div>
   </section>
 
-  <!-- ================= ECONOMY ================= -->
-  <section id="economy" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Economy — GDP, growth and R&amp;D</h2>
-        <p class="section-sub">A $1,881bn economy growing 2.2% in 2024, powered by research spending among the world&rsquo;s highest as a share of GDP.</p>
-      </div>
-    </div>
-    <div class="kpi-grid kpi-grid-4">
-      <article class="kpi"><p class="kpi-label">GDP</p><p class="kpi-value">$1,881bn</p><p class="kpi-src">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">GDP growth</p><p class="kpi-value">+2.2%</p><p class="kpi-src">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Exports</p><p class="kpi-value">$683.8bn</p><p class="kpi-src">2024 · all-time record · Ministry of Trade, Industry and Energy</p></article>
-      <article class="kpi"><p class="kpi-label">R&amp;D spending</p><p class="kpi-value">World-leading</p><p class="kpi-src">Among the world&rsquo;s highest as a share of GDP · OECD</p></article>
-    </div>
-    <article class="card">
-      <h3>Headline indicators by year</h3>
-      <p class="card-sub">Only published figures are shown; a dash means no figure for that year in this release. The picked reference year is highlighted.</p>
-      <div class="table-tools" data-table="economyTable">
-        <label>Search <input type="search" placeholder="Filter rows…" aria-label="Search economy table"></label>
-        <label>Sort <select aria-label="Sort economy table"><option value="">Default order</option></select></label>
-        <button type="button" class="btn reset-btn">Reset</button>
-        <button type="button" class="btn csv-btn">Download CSV</button>
-      </div>
-      <div class="table-scroll">
-      <table id="economyTable" class="data-table">
-        <thead><tr>
-          <th data-sort="num">Year</th><th data-sort="num">Population (M)</th><th data-sort="num">GDP ($bn)</th><th data-sort="num">GDP growth</th><th data-sort="num">Inflation</th><th data-sort="num">Unemployment</th><th data-sort="num">Fertility</th><th data-sort="num">Exports ($bn)</th><th data-sort="num">Chips ($bn)</th>
-        </tr></thead>
-        <tbody>
-          <tr data-year-row="2021"><td>2021</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.81</td><td>—</td><td>—</td></tr>
-          <tr data-year-row="2022"><td>2022</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.78</td><td>—</td><td>—</td></tr>
-          <tr data-year-row="2023"><td>2023</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.72</td><td>—</td><td>—</td></tr>
-          <tr data-year-row="2024"><td>2024</td><td>51.75</td><td>1,881</td><td>+2.2%</td><td>2.3%</td><td>2.8%</td><td>0.75</td><td>683.8</td><td>141.9</td></tr>
-          <tr data-year-row="2025"><td>2025</td><td>51.82</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.80</td><td>—</td><td>173.5</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="fig-src">Sources: IMF World Economic Outlook (Oct 2026) for GDP, growth, inflation and unemployment; Statistics Korea for population, fertility and the 2025 Census count of 51,817,499; Ministry of Trade, Industry and Energy for exports and semiconductors.</p>
-    </article>
-    <article class="card">
-      <h3>Research at the core</h3>
-      <p>R&amp;D spending is among the world&rsquo;s highest as a share of GDP (OECD) — the research base behind the chip story in the Trade section: semiconductors earned $141.9bn in 2024 and $173.5bn in 2025. The OECD&rsquo;s Economic Surveys: Korea 2026 (July 2026) is the latest broad review of the economy.</p>
-      <p class="fig-src">Sources: OECD; Ministry of Trade, Industry and Energy.</p>
-    </article>
-  </section>
-
-  <!-- ================= PRICES & LABOUR ================= -->
-  <section id="prices" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Prices &amp; Labour</h2>
-        <p class="section-sub">Prices calm, jobs steady: inflation 2.3% and unemployment 2.8% in 2024.</p>
-      </div>
-    </div>
-    <div class="kpi-grid kpi-grid-4">
-      <article class="kpi"><p class="kpi-label">Inflation, 2024</p><p class="kpi-value">2.3%</p><p class="kpi-src">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">Unemployment, 2024</p><p class="kpi-value">2.8%</p><p class="kpi-src">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">GDP growth, 2024</p><p class="kpi-value">+2.2%</p><p class="kpi-src">2024 · IMF WEO Oct 2026</p></article>
-      <article class="kpi"><p class="kpi-label">Births Jan–Aug 2026</p><p class="kpi-value">+14.5%</p><p class="kpi-src">Year on year · Statistics Korea · 28 Oct 2026</p></article>
-    </div>
-    <article class="card">
-      <h3>Inflation and unemployment by year</h3>
-      <p class="card-sub">The 2024 anchors are published; other years show no figure in this release.</p>
-      <div class="table-tools" data-table="pricesTable">
-        <label>Search <input type="search" placeholder="Filter rows…" aria-label="Search prices table"></label>
-        <label>Sort <select aria-label="Sort prices table"><option value="">Default order</option></select></label>
-        <button type="button" class="btn reset-btn">Reset</button>
-        <button type="button" class="btn csv-btn">Download CSV</button>
-      </div>
-      <div class="table-scroll">
-      <table id="pricesTable" class="data-table">
-        <thead><tr>
-          <th data-sort="num">Year</th><th data-sort="num">Inflation</th><th data-sort="num">Unemployment</th><th data-sort="num">GDP growth</th><th data-sort="num">Fertility</th>
-        </tr></thead>
-        <tbody>
-          <tr data-year-row="2021"><td>2021</td><td>—</td><td>—</td><td>—</td><td>0.81</td></tr>
-          <tr data-year-row="2022"><td>2022</td><td>—</td><td>—</td><td>—</td><td>0.78</td></tr>
-          <tr data-year-row="2023"><td>2023</td><td>—</td><td>—</td><td>—</td><td>0.72</td></tr>
-          <tr data-year-row="2024"><td>2024</td><td>2.3%</td><td>2.8%</td><td>+2.2%</td><td>0.75</td></tr>
-          <tr data-year-row="2025"><td>2025</td><td>—</td><td>—</td><td>—</td><td>0.80</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="fig-src">Sources: IMF World Economic Outlook (Oct 2026) for inflation, unemployment and GDP growth; Statistics Korea for fertility.</p>
-    </article>
-    <article class="card">
-      <h3>What the anchors mean</h3>
-      <p>Inflation of 2.3% in 2024 sits near target after the post-pandemic spike years, and unemployment of 2.8% is low by international comparison — the labour market stayed tight even as births fell to their lowest point in 2023. The newest signal is on the demographic side: births in January–August 2026 were 193,783, up 14.5% year on year, the most for the period since 2019.</p>
-      <p class="fig-src">Sources: IMF World Economic Outlook (Oct 2026); Statistics Korea · 28 Oct 2026.</p>
-    </article>
-  </section>
-
-  <!-- ================= REGIONS ================= -->
-  <section id="regions" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Regions — All 16 divisions, side by side</h2>
-        <p class="section-sub">2025 Census, 1 Nov 2025 — one source for the whole table. Search, sort, reset, or download the table as CSV.</p>
-      </div>
-    </div>
-    <div class="region-grid">
-      <article class="kpi"><p class="kpi-label">Capital Area</p><p class="kpi-value">26,376,526</p><p class="kpi-src">50.9% of Korea · 11,883 km²</p></article>
-      <article class="kpi"><p class="kpi-label">Yeongnam</p><p class="kpi-value">12,522,713</p><p class="kpi-src">24.2% of Korea · 32,306 km²</p></article>
-      <article class="kpi"><p class="kpi-label">Chungcheong</p><p class="kpi-value">5,767,491</p><p class="kpi-src">11.1% of Korea · 16,660 km²</p></article>
-      <article class="kpi"><p class="kpi-label">Honam</p><p class="kpi-value">4,962,477</p><p class="kpi-src">9.6% of Korea · 20,943 km²</p></article>
-      <article class="kpi"><p class="kpi-label">Gangwon</p><p class="kpi-value">1,518,938</p><p class="kpi-src">2.9% of Korea · 16,831 km²</p></article>
-      <article class="kpi"><p class="kpi-label">Jeju</p><p class="kpi-value">669,354</p><p class="kpi-src">1.3% of Korea · 1,850 km²</p></article>
+  <section class="section" id="economy" aria-labelledby="economy-title">
+    <p class="eyebrow">Section 3 · Economy</p>
+    <h2 id="economy-title">GDP, growth and R&amp;D</h2>
+    <p class="lede">The world&rsquo;s 13th-largest economy by output, growing 2.2% in 2024, powered by research spending that is among the world&rsquo;s highest as a share of GDP.</p>
+    <div class="kpis kpis-3">
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">GDP</p>
+        <p class="kpi-value">$1,881bn</p>
+        <p class="kpi-src">2024 · IMF World Economic Outlook, Oct 2026</p>
+      </article>
+      <article class="kpi kpi-blue">
+        <p class="kpi-label">GDP growth</p>
+        <p class="kpi-value">+2.2%</p>
+        <p class="kpi-src">2024 · IMF World Economic Outlook, Oct 2026</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Exports</p>
+        <p class="kpi-value">$683.8bn</p>
+        <p class="kpi-src">2024 · all-time record · Ministry of Trade, Industry and Energy</p>
+      </article>
     </div>
     <article class="card chart-card">
-      <h3>Population by division</h3>
-      <p class="card-sub">2025 Census, 1 Nov 2025 · Statistics Korea. Gyeonggi alone holds more people than Seoul.</p>
-      <canvas id="regionsChart" width="1160" height="330" role="img" aria-label="Horizontal bar chart of population by division, from Gyeonggi 13,967,870 down to Sejong 392,471"></canvas>
-      <p class="fig-src">Source: Statistics Korea · 2025 Census, 1 Nov 2025.</p>
+      <h3>2024 in three numbers — percent</h3>
+      <canvas id="chartEconomy2024" width="1120" height="300" role="img" aria-label="Bar chart of 2024: GDP growth 2.2 percent, inflation 2.3 percent, unemployment 2.8 percent"></canvas>
+      <p class="caption">GDP growth +2.2%, consumer-price inflation 2.3% and unemployment 2.8% in 2024. Sources: IMF World Economic Outlook, Oct 2026.</p>
     </article>
     <article class="card">
-      <h3>The 16 divisions</h3>
-      <div class="table-tools" data-table="regionsTable">
-        <label>Search <input type="search" placeholder="Try “Busan” or “Yeongnam”…" aria-label="Search regions table"></label>
-        <label>Sort <select aria-label="Sort regions table"><option value="">Default order</option></select></label>
-        <button type="button" class="btn reset-btn">Reset</button>
-        <button type="button" class="btn csv-btn">Download CSV</button>
-      </div>
-      <div class="table-scroll">
-      <table id="regionsTable" class="data-table">
-        <thead><tr>
-          <th data-sort="text">Division</th><th data-sort="text">Capital</th><th data-sort="text">Region</th><th data-sort="num">Population</th><th data-sort="num">Area km²</th><th data-sort="num">GRDP per capita (₩)</th>
-        </tr></thead>
+      <h3>Research at world-leading intensity</h3>
+      <p>Korea spends on research and development at a rate among the world&rsquo;s highest as a share of GDP — the engine behind its chip, battery and shipbuilding strength. That research intensity is what turned a country with almost no natural resources into the world&rsquo;s leading memory-chip maker and a top-ten exporter.</p>
+      <p class="src">Source: OECD · No R&amp;D share figure is published here; the ranking is qualitative, as reported by the OECD.</p>
+    </article>
+  </section>
+
+  <section class="section" id="prices" aria-labelledby="prices-title">
+    <p class="eyebrow">Section 4 · Prices &amp; Labour</p>
+    <h2 id="prices-title">Prices &amp; Labour</h2>
+    <p class="lede">Inflation cooled to 2.3% in 2024 while unemployment held at 2.8% — price stability and a tight labour market in the same year.</p>
+    <div class="kpis kpis-3">
+      <article class="kpi">
+        <p class="kpi-label">Inflation (CPI)</p>
+        <p class="kpi-value">2.3%</p>
+        <p class="kpi-src">2024 · IMF World Economic Outlook, Oct 2026</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Unemployment</p>
+        <p class="kpi-value">2.8%</p>
+        <p class="kpi-src">2024 · IMF World Economic Outlook, Oct 2026</p>
+      </article>
+      <article class="kpi kpi-blue">
+        <p class="kpi-label">GDP growth</p>
+        <p class="kpi-value">+2.2%</p>
+        <p class="kpi-src">2024 · IMF World Economic Outlook, Oct 2026</p>
+      </article>
+    </div>
+    <article class="card">
+      <h3>2024 headline indicators</h3>
+      <table class="plain-table">
+        <thead><tr><th>Indicator</th><th>Value</th><th>Year</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Gyeonggi</td><td>Suwon</td><td>Capital Area</td><td>13,967,870</td><td>10,208</td><td>₩47,000,000</td></tr>
-          <tr><td>Seoul</td><td>Seoul</td><td>Capital Area</td><td>9,315,066</td><td>605</td><td>₩61,220,000</td></tr>
-          <tr><td>South Gyeongsang</td><td>Changwon</td><td>Yeongnam</td><td>3,252,634</td><td>10,544</td><td>₩46,550,000</td></tr>
-          <tr><td>Busan</td><td>Busan</td><td>Yeongnam</td><td>3,235,362</td><td>772</td><td>₩37,080,000</td></tr>
-          <tr><td>Jeonnam–Gwangju</td><td>Gwangju</td><td>Honam</td><td>3,210,448</td><td>12,865</td><td>₩49,440,000</td></tr>
-          <tr><td>Incheon</td><td>Incheon</td><td>Capital Area</td><td>3,093,590</td><td>1,070</td><td>₩41,190,000</td></tr>
-          <tr><td>North Gyeongsang</td><td>Andong</td><td>Yeongnam</td><td>2,567,565</td><td>18,428</td><td>₩52,300,000</td></tr>
-          <tr><td>Daegu</td><td>Daegu</td><td>Yeongnam</td><td>2,363,643</td><td>1,500</td><td>₩31,370,000</td></tr>
-          <tr><td>South Chungcheong</td><td>Hongseong</td><td>Chungcheong</td><td>2,249,201</td><td>8,248</td><td>₩67,760,000</td></tr>
-          <tr><td>Jeonbuk</td><td>Jeonju</td><td>Honam</td><td>1,752,029</td><td>8,078</td><td>₩37,980,000</td></tr>
-          <tr><td>North Chungcheong</td><td>Cheongju</td><td>Chungcheong</td><td>1,656,520</td><td>7,407</td><td>₩56,330,000</td></tr>
-          <tr><td>Gangwon</td><td>Chuncheon</td><td>Gangwon</td><td>1,518,938</td><td>16,831</td><td>₩42,560,000</td></tr>
-          <tr><td>Daejeon</td><td>Daejeon</td><td>Chungcheong</td><td>1,469,299</td><td>540</td><td>₩38,220,000</td></tr>
-          <tr><td>Ulsan</td><td>Ulsan</td><td>Yeongnam</td><td>1,103,509</td><td>1,063</td><td>₩85,190,000</td></tr>
-          <tr><td>Jeju</td><td>Jeju City</td><td>Jeju</td><td>669,354</td><td>1,850</td><td>₩39,910,000</td></tr>
-          <tr><td>Sejong</td><td>Sejong</td><td>Chungcheong</td><td>392,471</td><td>465</td><td>₩44,610,000</td></tr>
+          <tr><td>Consumer-price inflation</td><td>2.3%</td><td>2024</td><td>IMF World Economic Outlook, Oct 2026</td></tr>
+          <tr><td>Unemployment rate</td><td>2.8%</td><td>2024</td><td>IMF World Economic Outlook, Oct 2026</td></tr>
+          <tr><td>GDP growth</td><td>+2.2%</td><td>2024</td><td>IMF World Economic Outlook, Oct 2026</td></tr>
+          <tr><td>GDP</td><td>$1,881bn</td><td>2024</td><td>IMF World Economic Outlook, Oct 2026</td></tr>
+          <tr><td>Total fertility rate</td><td>0.75</td><td>2024</td><td>Statistics Korea</td></tr>
+          <tr><td>Life expectancy</td><td>83.53 years</td><td>2024</td><td>Statistics Korea</td></tr>
         </tbody>
       </table>
-      </div>
-      <p class="fig-src">Source: Statistics Korea · 2025 Census, 1 Nov 2025. Ulsan has the highest GRDP per capita of any division (₩85,190,000). Seoul density is 15,391.7/km² vs Gangwon 90.2/km². 11 of 16 divisions lost people since 2020; growers: Sejong +10.9%, Incheon +5.0%, Gyeonggi +3.4%, South Chungcheong +3.3%, North Chungcheong +1.5%; Busan fell most, −3.4%. UNESCO World Heritage properties: 17.</p>
+      <p class="caption">Every figure in this table is the 2024 published value from the source named. Where the reference-year selector above picks another year, these published 2024 anchors are the nearest published year and are labelled as such on the overview.</p>
     </article>
   </section>
 
-  <!-- ================= TRADE ================= -->
-  <section id="trade" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Trade — The chip machine</h2>
-        <p class="section-sub">One dollar in five of everything Korea sells abroad is a semiconductor — and the total hit an all-time record in 2024.</p>
-      </div>
+  <section class="section" id="regions" aria-labelledby="regions-title">
+    <p class="eyebrow">Section 5 · Regions</p>
+    <h2 id="regions-title">All 16 divisions, side by side</h2>
+    <p class="lede">Half the country lives in the Capital Area. Ulsan earns the most per person; Seoul is the densest place in the country by far.</p>
+    <div class="region-summary" id="regionSummary">
+      <article class="kpi kpi-blue"><p class="kpi-label">Capital Area</p><p class="kpi-value">26,376,526</p><p class="kpi-src">50.9% · 11,883 km²</p></article>
+      <article class="kpi"><p class="kpi-label">Yeongnam</p><p class="kpi-value">12,522,713</p><p class="kpi-src">24.2% · 32,306 km²</p></article>
+      <article class="kpi"><p class="kpi-label">Chungcheong</p><p class="kpi-value">5,767,491</p><p class="kpi-src">11.1% · 16,660 km²</p></article>
+      <article class="kpi"><p class="kpi-label">Honam</p><p class="kpi-value">4,962,477</p><p class="kpi-src">9.6% · 20,943 km²</p></article>
+      <article class="kpi"><p class="kpi-label">Gangwon</p><p class="kpi-value">1,518,938</p><p class="kpi-src">2.9% · 16,831 km²</p></article>
+      <article class="kpi"><p class="kpi-label">Jeju</p><p class="kpi-value">669,354</p><p class="kpi-src">1.3% · 1,850 km²</p></article>
     </div>
-    <div class="kpi-grid kpi-grid-4">
-      <article class="kpi kpi-gold"><p class="kpi-label">Total exports, 2024</p><p class="kpi-value">$683.8bn</p><p class="kpi-src">All-time record · Ministry of Trade, Industry and Energy · 1 Jan 2025</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Semiconductor exports, 2024</p><p class="kpi-value">$141.9bn</p><p class="kpi-src">20.8% of all exports · Ministry of Trade, Industry and Energy</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Semiconductor exports, 2025</p><p class="kpi-value">$173.5bn</p><p class="kpi-src">+22.3% year on year · Ministry of Trade, Industry and Energy</p></article>
-      <article class="kpi"><p class="kpi-label">Chip share of exports, 2024</p><p class="kpi-value">20.8%</p><p class="kpi-src">One dollar in five · Ministry of Trade, Industry and Energy</p></article>
-    </div>
-    <div class="split">
-      <article class="card chart-card">
-        <h3>Semiconductor exports, $ billion</h3>
-        <p class="card-sub">Against total exports of $683.8bn in 2024 — the record year.</p>
-        <canvas id="tradeChart" width="560" height="200" role="img" aria-label="Bar chart: total exports 2024 683.8 billion dollars, semiconductor exports 2024 141.9 billion, semiconductor exports 2025 173.5 billion"></canvas>
-        <p class="fig-src">Source: Ministry of Trade, Industry and Energy.</p>
-      </article>
-      <article class="card">
-        <h3>Exports at a glance</h3>
-        <div class="table-tools" data-table="tradeTable">
-          <label>Search <input type="search" placeholder="Filter rows…" aria-label="Search trade table"></label>
-          <label>Sort <select aria-label="Sort trade table"><option value="">Default order</option></select></label>
-          <button type="button" class="btn reset-btn">Reset</button>
-          <button type="button" class="btn csv-btn">Download CSV</button>
-        </div>
-        <div class="table-scroll">
-        <table id="tradeTable" class="data-table">
-          <thead><tr>
-            <th data-sort="text">Item</th><th data-sort="num">Year</th><th data-sort="num">Value ($bn)</th><th data-sort="num">Share of exports</th><th data-sort="text">Source</th>
-          </tr></thead>
-          <tbody>
-            <tr><td>Total exports</td><td>2024</td><td>683.8</td><td>100%</td><td>Ministry of Trade, Industry and Energy</td></tr>
-            <tr><td>Semiconductors</td><td>2024</td><td>141.9</td><td>20.8%</td><td>Ministry of Trade, Industry and Energy</td></tr>
-            <tr><td>Semiconductors</td><td>2025</td><td>173.5</td><td>—</td><td>Ministry of Trade, Industry and Energy</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="fig-src">Total exports 2024: $683.8bn, all-time record (1 Jan 2025). Semiconductor exports: $141.9bn in 2024, $173.5bn in 2025 — up 22.3% year on year.</p>
-      </article>
-    </div>
-    <article class="card">
-      <h3>Why chips decide the year</h3>
-      <p>When semiconductors are a fifth of everything the country sells, a chip cycle is a national cycle. In 2024 the record $683.8bn total was carried by $141.9bn of chips; in 2025 chips alone reached $173.5bn — more than the entire 2024 chip year by $31.6bn. That is the second half of the headline: a country shrinking and speeding up at the same time.</p>
-      <p class="fig-src">Source: Ministry of Trade, Industry and Energy.</p>
+    <article class="card chart-card">
+      <h3>Population by division — 2025 census, 1 Nov 2025</h3>
+      <canvas id="chartRegions" width="1120" height="520" role="img" aria-label="Horizontal bar chart of population by division, Gyeonggi largest at 13,967,870 and Sejong smallest at 392,471"></canvas>
+      <p class="src">Source: Statistics Korea, 2025 Census, 1 Nov 2025</p>
     </article>
-  </section>
-
-  <!-- ================= TECHNOLOGY ================= -->
-  <section id="technology" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Technology — R&amp;D and learning, chips and research</h2>
-        <p class="section-sub">Research spending among the world&rsquo;s highest as a share of GDP, turned into the world&rsquo;s most valuable export.</p>
-      </div>
-    </div>
-    <div class="kpi-grid kpi-grid-4">
-      <article class="kpi"><p class="kpi-label">R&amp;D spending</p><p class="kpi-value">World-leading</p><p class="kpi-src">Among the world&rsquo;s highest as a share of GDP · OECD</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Semiconductor exports, 2025</p><p class="kpi-value">$173.5bn</p><p class="kpi-src">+22.3% year on year · Ministry of Trade, Industry and Energy</p></article>
-      <article class="kpi kpi-gold"><p class="kpi-label">Semiconductor exports, 2024</p><p class="kpi-value">$141.9bn</p><p class="kpi-src">20.8% of all exports · Ministry of Trade, Industry and Energy</p></article>
-      <article class="kpi"><p class="kpi-label">Latest review</p><p class="kpi-value">OECD 2026</p><p class="kpi-src">OECD Economic Surveys: Korea 2026 · July 2026</p></article>
-    </div>
-    <div class="split">
-      <article class="card chart-card">
-        <h3>Chips: the research payoff, $ billion</h3>
-        <p class="card-sub">Semiconductor exports jumped 22.3% in a single year.</p>
-        <canvas id="techChart" width="560" height="250" role="img" aria-label="Bar chart: semiconductor exports 141.9 billion dollars in 2024 and 173.5 billion in 2025"></canvas>
-        <p class="fig-src">Source: Ministry of Trade, Industry and Energy.</p>
-      </article>
-      <article class="card">
-        <h3>From lab to loading dock</h3>
-        <p>Korea&rsquo;s research intensity — R&amp;D spending among the world&rsquo;s highest as a share of GDP, according to the OECD — is not an abstract ranking. It is the pipeline behind the $141.9bn of semiconductors exported in 2024 and the $173.5bn in 2025, a fifth of everything the country sells.</p>
-        <p>The OECD&rsquo;s Economic Surveys: Korea 2026 (July 2026) is the latest broad review of that model: an economy whose growth now depends on turning research into exportable technology faster than its population shrinks.</p>
-        <p class="fig-src">Sources: OECD; Ministry of Trade, Industry and Energy.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= LIFE & LEARNING ================= -->
-  <section id="life" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Life &amp; Learning</h2>
-        <p class="section-sub">Long lives, few births: life expectancy of 83.53 years — the 5th highest in the world — beside a fertility rate only now turning up.</p>
-      </div>
-    </div>
-    <div class="kpi-grid kpi-grid-4">
-      <article class="kpi"><p class="kpi-label">Life expectancy, 2024</p><p class="kpi-value">83.53 yrs</p><p class="kpi-src">2024 · 5th highest in the world</p></article>
-      <article class="kpi kpi-red"><p class="kpi-label">Fertility rate, 2025</p><p class="kpi-value">0.80</p><p class="kpi-src">2025 · Statistics Korea · up from 0.72 in 2023</p></article>
-      <article class="kpi"><p class="kpi-label">Births, 2025</p><p class="kpi-value">254,341</p><p class="kpi-src">2025 · Statistics Korea · up from 230,028 in 2023</p></article>
-      <article class="kpi"><p class="kpi-label">Monthly fertility, Aug 2026</p><p class="kpi-value">0.87</p><p class="kpi-src">Aug 2026 · Statistics Korea · births up 26 straight months</p></article>
-    </div>
     <article class="card">
-      <h3>Life indicators by year</h3>
-      <p class="card-sub">Fertility and births for every year published in this release; life expectancy for its latest published year.</p>
-      <div class="table-tools" data-table="lifeTable">
-        <label>Search <input type="search" placeholder="Filter rows…" aria-label="Search life table"></label>
-        <label>Sort <select aria-label="Sort life table"><option value="">Default order</option></select></label>
-        <button type="button" class="btn reset-btn">Reset</button>
-        <button type="button" class="btn csv-btn">Download CSV</button>
+      <h3>Division table — 2025 census, 1 Nov 2025</h3>
+      <div class="table-tools">
+        <label class="search-label">Search <input type="search" id="regionSearch" placeholder="Try “Seoul” or “Yeongnam”" aria-label="Search divisions"></label>
+        <button type="button" id="regionReset">Reset</button>
+        <button type="button" id="regionCsv">Download CSV</button>
+        <span class="table-count" id="regionCount" aria-live="polite">16 divisions shown</span>
       </div>
       <div class="table-scroll">
-      <table id="lifeTable" class="data-table">
-        <thead><tr>
-          <th data-sort="num">Year</th><th data-sort="num">Life expectancy (yrs)</th><th data-sort="num">Fertility (children per woman)</th><th data-sort="num">Births</th><th data-sort="num">Deaths</th>
-        </tr></thead>
-        <tbody>
-          <tr data-year-row="2021"><td>2021</td><td>—</td><td>0.81</td><td>—</td><td>—</td></tr>
-          <tr data-year-row="2022"><td>2022</td><td>—</td><td>0.78</td><td>—</td><td>—</td></tr>
-          <tr data-year-row="2023"><td>2023</td><td>—</td><td>0.72</td><td>230,028</td><td>—</td></tr>
-          <tr data-year-row="2024"><td>2024</td><td>83.53</td><td>0.75</td><td>238,343</td><td>358,356</td></tr>
-          <tr data-year-row="2025"><td>2025</td><td>—</td><td>0.80</td><td>254,341</td><td>—</td></tr>
-        </tbody>
+      <table class="data-table" id="regionTable">
+        <thead>
+          <tr>
+            <th><button type="button" data-sort="division">Division</button></th>
+            <th><button type="button" data-sort="capital">Capital</button></th>
+            <th><button type="button" data-sort="region">Region</button></th>
+            <th><button type="button" data-sort="population">Population</button></th>
+            <th><button type="button" data-sort="area">Area km²</button></th>
+            <th><button type="button" data-sort="grdp">GRDP per capita (₩)</button></th>
+          </tr>
+        </thead>
+        <tbody id="regionBody"></tbody>
       </table>
       </div>
-      <p class="fig-src">Sources: Statistics Korea for fertility, births and deaths; life expectancy 83.53 years in 2024, 5th highest in the world.</p>
-    </article>
-    <article class="card">
-      <h3>Long lives, few children</h3>
-      <p>At 83.53 years, Koreans live among the longest lives on earth — the 5th highest life expectancy in the world in 2024. The same year, 358,356 people died and 238,343 babies were born. The gap is the story of this site: a long-lived population that is not replacing itself, now showing the first signs of a turn, with the monthly fertility rate at 0.87 in August 2026 and births up for 26 consecutive months.</p>
-      <p class="fig-src">Sources: Statistics Korea; life expectancy 2024.</p>
+      <p class="caption">One source for the whole table: Statistics Korea, 2025 Census, 1 Nov 2025. Click a column heading to sort; search filters the rows; Reset restores the census order. Ulsan has the highest GRDP per capita of any division (₩85,190,000). Seoul density is 15,391.7/km² vs Gangwon 90.2/km². 11 of 16 divisions lost people since 2020; growers: Sejong +10.9%, Incheon +5.0%, Gyeonggi +3.4%, South Chungcheong +3.3%, North Chungcheong +1.5%; Busan fell most, −3.4%. UNESCO World Heritage properties: 17.</p>
     </article>
   </section>
 
+  <section class="section" id="trade" aria-labelledby="trade-title">
+    <p class="eyebrow">Section 6 · Trade</p>
+    <h2 id="trade-title">The chip machine</h2>
+    <p class="lede">Korea sold $683.8bn abroad in 2024 — an all-time record — and one dollar in five of it was a semiconductor.</p>
+    <div class="kpis kpis-3">
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">Total exports 2024</p>
+        <p class="kpi-value">$683.8bn</p>
+        <p class="kpi-src">All-time record · Ministry of Trade, Industry and Energy</p>
+      </article>
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">Semiconductor exports 2024</p>
+        <p class="kpi-value">$141.9bn</p>
+        <p class="kpi-src">20.8% of all exports · Ministry of Trade, Industry and Energy</p>
+      </article>
+      <article class="kpi kpi-gold">
+        <p class="kpi-label">Semiconductor exports 2025</p>
+        <p class="kpi-value">$173.5bn</p>
+        <p class="kpi-src">2025 · Ministry of Trade, Industry and Energy</p>
+      </article>
+    </div>
+    <article class="card chart-card">
+      <h3>Semiconductor exports, $bn</h3>
+      <canvas id="chartChips" width="1120" height="300" role="img" aria-label="Bar chart of semiconductor exports: 141.9 billion dollars in 2024 and 173.5 billion in 2025"></canvas>
+      <p class="caption">Semiconductors earned $141.9bn in 2024 — 20.8% of everything Korea sells abroad — and $173.5bn in 2025. Source: Ministry of Trade, Industry and Energy.</p>
+    </article>
+    <article class="card">
+      <h3>Top export items</h3>
+      <table class="plain-table">
+        <thead><tr><th>Item</th><th>Value</th><th>Year</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Semiconductors</td><td>$141.9bn</td><td>2024</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>Semiconductors</td><td>$173.5bn</td><td>2025</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>All exports (total)</td><td>$683.8bn — all-time record</td><td>2024</td><td>Ministry of Trade, Industry and Energy</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Semiconductors are Korea&rsquo;s top export item by value. Memory chips made in Gyeonggi and Chungcheong fabs ship to device makers worldwide; when chip demand rises, Korea&rsquo;s whole export total follows.</p>
+    </article>
+  </section>
+
+  <section class="section" id="technology" aria-labelledby="technology-title">
+    <p class="eyebrow">Section 7 · Technology</p>
+    <h2 id="technology-title">Technology — R&amp;D and learning, chips and research</h2>
+    <p class="lede">Korea invents at world-leading intensity and turns that research into the chips the world buys.</p>
+    <article class="card">
+      <h3>Research first</h3>
+      <p>Korea&rsquo;s spending on research and development is among the world&rsquo;s highest as a share of GDP. Public labs, universities and the big chipmakers fund the work together, and the payoff shows up in the trade numbers: semiconductors alone earned $141.9bn in 2024 and $173.5bn in 2025.</p>
+      <p class="src">Source: OECD · The R&amp;D ranking is qualitative, as reported by the OECD; no share figure is invented here.</p>
+    </article>
+    <article class="card">
+      <h3>Chips and research — the numbers</h3>
+      <table class="plain-table">
+        <thead><tr><th>Measure</th><th>Value</th><th>Year</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Semiconductor exports</td><td>$141.9bn</td><td>2024</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>Semiconductor exports</td><td>$173.5bn</td><td>2025</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>Share of all exports from chips</td><td>20.8%</td><td>2024</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>Total exports</td><td>$683.8bn — all-time record</td><td>2024</td><td>Ministry of Trade, Industry and Energy</td></tr>
+          <tr><td>R&amp;D intensity</td><td>Among the world&rsquo;s highest as a share of GDP</td><td>—</td><td>OECD</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
+
+  <section class="section" id="life" aria-labelledby="life-title">
+    <p class="eyebrow">Section 8 · Life &amp; Learning</p>
+    <h2 id="life-title">Life &amp; Learning</h2>
+    <p class="lede">Koreans live 83.53 years on average — the 5th longest life in the world — and learn in one of the world&rsquo;s most schooled societies.</p>
+    <div class="kpis kpis-3">
+      <article class="kpi">
+        <p class="kpi-label">Life expectancy</p>
+        <p class="kpi-value">83.53 yrs</p>
+        <p class="kpi-src">2024 · 5th highest in the world</p>
+      </article>
+      <article class="kpi kpi-red">
+        <p class="kpi-label">Fertility rate</p>
+        <p class="kpi-value">0.75</p>
+        <p class="kpi-src">2024 · Statistics Korea</p>
+      </article>
+      <article class="kpi kpi-blue">
+        <p class="kpi-label">Population</p>
+        <p class="kpi-value">51.75M</p>
+        <p class="kpi-src">2024 · Statistics Korea</p>
+      </article>
+    </div>
+    <article class="card">
+      <h3>A long, well-schooled life</h3>
+      <p>At 83.53 years, life expectancy in 2024 is the 5th highest in the world. Long lives and very low fertility together mean an older population: deaths (358,356 in 2024) now outnumber births (238,343) by 120,013 a year. Schools and hospitals serve a society that is living longer than almost anywhere else on earth — and having fewer children than anywhere else.</p>
+      <p class="src">Sources: Statistics Korea (2024 life expectancy, births and deaths) · World Bank</p>
+    </article>
+    <article class="card">
+      <h3>Life in numbers</h3>
+      <table class="plain-table">
+        <thead><tr><th>Measure</th><th>Value</th><th>Year</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Life expectancy</td><td>83.53 years — 5th highest in the world</td><td>2024</td><td>Statistics Korea</td></tr>
+          <tr><td>Total fertility rate</td><td>0.75</td><td>2024</td><td>Statistics Korea</td></tr>
+          <tr><td>Births</td><td>238,343</td><td>2024</td><td>Statistics Korea</td></tr>
+          <tr><td>Deaths</td><td>358,356</td><td>2024</td><td>Statistics Korea</td></tr>
+          <tr><td>Population</td><td>51.75 million</td><td>2024</td><td>Statistics Korea</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p><strong>K-STATS — Korea Statistics Office.</strong> A fictional office for this demonstration site. All figures are real, dated and sourced.</p>
-    <p>Sources used on this site: Statistics Korea · Bank of Korea · Ministry of Trade, Industry and Energy · IMF World Economic Outlook (Oct 2026) · OECD · World Bank.</p>
-    <p>Every figure carries its source and year on the page. No figure is estimated or invented. Built as static files — no network requests.</p>
+<footer class="site-footer" id="page-bottom">
+  <div class="wrap footer-inner">
+    <p><strong>K-STATS — Korea Statistics Office</strong></p>
+    <p>Figures from Statistics Korea, the Bank of Korea, the Ministry of Trade, Industry and Energy, the IMF World Economic Outlook (Oct 2026), the OECD and the World Bank. Every figure on this site names its source and year.</p>
+    <p class="footer-note">A demonstration statistics explorer built for the make.fun best-national-statistics-site competition. K-STATS is a fictional office created for this entry.</p>
   </div>
 </footer>
-
-<script src="data.js"></script>
-<script src="charts.js"></script>
-<script src="tables.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
